@@ -120,12 +120,18 @@ function captureAttribution(): Attribution {
   return merged as unknown as Attribution;
 }
 
+/** Only the live site may create leads. Previews and local copies must not. */
+const LIVE_HOST = "school.nimt.ac.in";
+
+export type SendResult = "sent" | "failed" | "preview";
+
 /**
- * Fire-and-forget POST to the UniOS lead-ingest edge function. Never throws —
- * a CRM failure must not block the user-facing success UI. Returns whether the
- * request was accepted (useful for logging/retry), defaulting to false on error.
+ * Send an enquiry to UniOS and say what happened, so the form can tell the
+ * parent the truth. `lead-ingest` keeps name, phone, email, guardian, campus and
+ * `message`; class, session and programme only survive inside `message`.
  */
-export async function pushLeadToUniOs(lead: Lead): Promise<boolean> {
+export async function pushLeadToUniOs(lead: Lead): Promise<SendResult> {
+  if (window.location.hostname !== LIVE_HOST) return "preview";
   try {
     const source = encodeURIComponent(lead.source || "website");
     const res = await fetch(
@@ -142,17 +148,22 @@ export async function pushLeadToUniOs(lead: Lead): Promise<boolean> {
           guardian_name: lead.guardianName || undefined,
           phone: lead.phone,
           email: lead.email || undefined,
-          course: lead.course || undefined,
-          program: lead.program || undefined,
-          session: lead.session || undefined,
-          campus: lead.campus || "NIMT School Ghaziabad",
-          message: lead.message || undefined,
+          // Matches "Ghaziabad Campus 3 (Avantika II)" in UniOS.
+          campus: lead.campus || "Avantika II",
+          message: [
+            lead.course && `Class: ${lead.course}`,
+            lead.session && `Session: ${lead.session}`,
+            lead.program && `Option: ${lead.program}`,
+            lead.message,
+          ]
+            .filter(Boolean)
+            .join(" | "),
           ...captureAttribution(),
         }),
       },
     );
-    return res.ok;
+    return res.ok ? "sent" : "failed";
   } catch {
-    return false;
+    return "failed";
   }
 }

@@ -1,40 +1,53 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
-import Navbar from "@/components/Navbar";
+import type { Metadata, Viewport } from "next";
+import { Poppins } from "next/font/google";
+import Script from "next/script";
+import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Script from "next/script"; // Imported for safe script injection
-
-import AdmissionsChatbot from "@/components/AdmissionsChatbot";
-import { AdmissionsProvider } from "@/components/AdmissionsModal";
+import { EnquiryProvider } from "@/components/Enquiry";
+import { SCHOOL, SITE_URL } from "@/lib/school";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  // "optional" avoids a late font swap that would re-fire (and delay) the LCP
-  // on slow connections; the metric-matched fallback keeps CLS at zero.
-  display: "optional",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+const poppins = Poppins({
+  subsets: ["latin", "devanagari"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "NIMT Beacon School | Best CBSE Day & Boarding School in Ghaziabad",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "NIMT Beacon School, Ghaziabad | CBSE day and boarding school",
+    template: "%s | NIMT Beacon School, Ghaziabad",
+  },
   description:
-    "Discover educational excellence at NIMT Beacon School, Ghaziabad. Offering Play School, Day Boarding, NEET/JEE foundation, and safe residential campus. Established 2001.",
-  keywords: [
-    "Best CBSE School in Ghaziabad",
-    "Best Boarding School in Ghaziabad",
-    "Top CBSE School in Ghaziabad",
-    "Day Boarding School in Ghaziabad",
-    "CBSE School Near Me",
-    "School Admission 2026",
-    "Best School for Holistic Development",
-  ],
+    "CBSE school in Avantika, Ghaziabad, from Pre-Nursery to Class 12. Day school, day boarding and boarding. Admissions open for 2027-28.",
+  openGraph: {
+    siteName: SCHOOL.name,
+    locale: "en_IN",
+    type: "website",
+    images: ["/photos/playground.webp"],
+  },
+};
+
+export const viewport: Viewport = { themeColor: "#0041f5" };
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  name: SCHOOL.name,
+  url: SITE_URL,
+  telephone: SCHOOL.phone,
+  email: SCHOOL.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Avantika Extension Road, Ansal Avantika Colony, Shastri Nagar",
+    addressLocality: "Ghaziabad",
+    addressRegion: "Uttar Pradesh",
+    postalCode: "201002",
+    addressCountry: "IN",
+  },
+  sameAs: [SCHOOL.facebook, SCHOOL.instagram, SCHOOL.youtube],
 };
 
 export default function RootLayout({
@@ -43,7 +56,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={poppins.variable} suppressHydrationWarning>
       <head>
         {/* Google tag (gtag.js) */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-M43GBQREB3"></script>
@@ -60,8 +73,6 @@ export default function RootLayout({
 
         {/* Preconnect to third-party origins used on first paint */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="" />
-        <link rel="preconnect" href="https://picsum.photos" crossOrigin="" />
 
         {/* 1. Google Tag Manager — loaded LAZILY (on first interaction or after a short idle fallback) */}
         <Script
@@ -93,7 +104,7 @@ export default function RootLayout({
         />
       </head>
       
-      <body className="font-sans bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased" suppressHydrationWarning>
+      <body className="flex min-h-screen flex-col font-sans antialiased" suppressHydrationWarning>
         {/* 2. Google Tag Manager (noscript) - Placed immediately after the opening <body> tag */}
         <noscript>
           <iframe
@@ -104,15 +115,23 @@ export default function RootLayout({
           />
         </noscript>
 
-        <AdmissionsProvider>
-          <Navbar />
-          {/* Offsets the extra height the announcement banner adds to the fixed header */}
-          <main className="flex-grow pt-9">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        <a
+          href="#main"
+          className="sr-only z-50 bg-sun p-4 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to the page
+        </a>
+        <EnquiryProvider>
+          <Header />
+          <main id="main" className="grow">
             {children}
           </main>
           <Footer />
-          <AdmissionsChatbot />
-        </AdmissionsProvider>
+        </EnquiryProvider>
       </body>
     </html>
   );
