@@ -135,11 +135,19 @@ export default function Home() {
       </section>
 
       <Section tone="cream" title="From first words to board exams">
-        <ol className="divide-y divide-[#e4d8c4] border-y border-[#e4d8c4]">
+        <Photo
+          name="craft-table"
+          alt="Primary students and their teachers around a table of handmade crafts"
+          className="mb-10 lg:mb-0 lg:mr-14 lg:float-left lg:w-[42%]"
+          ratio="aspect-[5/4]"
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          caption="Primary students with the crafts they made"
+        />
+        <ol className="divide-y divide-[#e4d8c4] border-y border-[#e4d8c4] lg:overflow-hidden">
           {STAGES.map((s) => (
             <li
               key={s.name}
-              className="grid gap-1 py-6 md:grid-cols-[14rem_1fr] md:gap-8"
+              className="grid gap-2 py-6"
             >
               <div>
                 <h3 className="text-xl font-bold">{s.name}</h3>

@@ -21,7 +21,7 @@ export function Hero({
   return (
     <section className="on-blue relative isolate overflow-hidden bg-brand text-white">
       <div className="relative lg:absolute lg:inset-y-0 lg:left-[46%] lg:right-0">
-        <div className="beam absolute inset-0 translate-y-6 lg:translate-y-0" aria-hidden />
+        <div className="beam absolute inset-0 translate-y-6 lg:-left-[14%] lg:translate-y-0" aria-hidden />
         <div
           className={`hero-photo relative ${big ? "h-72 sm:h-96" : "h-56 sm:h-80"} lg:h-full`}
         >
