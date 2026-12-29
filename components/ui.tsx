@@ -84,7 +84,7 @@ export function Photo({
   caption,
   className = "",
   ratio = "aspect-[4/3]",
-  sizes = "(min-width: 1024px) 33vw, 100vw",
+  sizes = "(min-width: 768px) 33vw, 100vw",
 }: {
   name: string;
   alt: string;

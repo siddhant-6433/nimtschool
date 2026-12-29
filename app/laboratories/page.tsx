@@ -22,13 +22,13 @@ export default function Laboratories() {
           <Photo
             name="chemistry-lab"
             alt="Reagent bottles and beakers on the chemistry bench"
-            sizes="50vw"
+            sizes="(min-width: 768px) 50vw, 100vw"
             caption="Chemistry: benches with burners, reagents and glassware"
           />
           <Photo
             name="biology-lab"
             alt="Specimens and charts around the biology laboratory"
-            sizes="50vw"
+            sizes="(min-width: 768px) 50vw, 100vw"
             caption="Biology: models, specimens and charts within reach"
           />
           <Photo

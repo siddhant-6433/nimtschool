@@ -39,14 +39,14 @@ export default function Campus() {
             name="front-lawn"
             alt="Large round trees shading the front lawn"
             className="md:col-span-3"
-            sizes="50vw"
+            sizes="(min-width: 768px) 50vw, 100vw"
             caption="The front lawn and its old trees"
           />
           <Photo
             name="garden-path"
             alt="A paved path between the building and a row of plants"
             className="md:col-span-3"
-            sizes="50vw"
+            sizes="(min-width: 768px) 50vw, 100vw"
             caption="The garden path beside the classrooms"
           />
         </div>

@@ -53,13 +53,13 @@ export default function Achievements() {
             name="/photo-1597848212624-a19eb35e2651.webp"
             alt="Hindi newspaper report on 15 schools taking part in the athletics meet"
             ratio="aspect-[1469/1071]"
-            sizes="50vw"
+            sizes="(min-width: 768px) 50vw, 100vw"
           />
           <Photo
             name="/photo-1567057419565-4349c49d8a04.webp"
             alt="Hindi newspaper report on the results of the athletics meet"
             ratio="aspect-[1495/1052]"
-            sizes="50vw"
+            sizes="(min-width: 768px) 50vw, 100vw"
           />
         </div>
       </Section>
@@ -68,13 +68,13 @@ export default function Achievements() {
           <Photo
             name="annual-function"
             alt="Students in bright traditional costume dancing on stage"
-            sizes="50vw"
+            sizes="(min-width: 768px) 50vw, 100vw"
             caption="A folk dance at the school function"
           />
           <Photo
             name="prize-day"
             alt="Students wearing medals on stage"
-            sizes="50vw"
+            sizes="(min-width: 768px) 50vw, 100vw"
             caption="Medals and applause"
           />
         </div>

@@ -21,6 +21,10 @@ const COPY: Record<EnquiryKind, { button: string; done: string }> = {
   },
 };
 
+/** Today at the school, as YYYY-MM-DD. */
+const today = () =>
+  new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+
 export default function EnquiryForm({
   kind = "apply",
   source,
@@ -35,6 +39,7 @@ export default function EnquiryForm({
   const [state, setState] = useState<"idle" | "sending" | SendResult>("idle");
   const [phone, setPhone] = useState("");
   const [phoneError, setPhoneError] = useState("");
+  const [dateError, setDateError] = useState("");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -47,6 +52,12 @@ export default function EnquiryForm({
     setPhoneError("");
     const data = new FormData(e.currentTarget);
     const get = (k: string) => String(data.get(k) || "").trim();
+    if (kind === "visit" && get("date") < today()) {
+      setDateError("Choose today or a later date.");
+      document.getElementById(`${id}-date`)?.focus();
+      return;
+    }
+    setDateError("");
     setState("sending");
     const notes = [
       kind === "visit" && "Campus visit request",
@@ -225,8 +236,22 @@ export default function EnquiryForm({
               name="date"
               type="date"
               required
+              onFocus={(e) => {
+                e.currentTarget.min = today();
+              }}
+              aria-invalid={dateError ? true : undefined}
+              aria-describedby={dateError ? `${id}-date-error` : undefined}
               className="field"
             />
+            {dateError && (
+              <p
+                id={`${id}-date-error`}
+                role="alert"
+                className="mt-1.5 text-sm font-medium text-[#b3261e]"
+              >
+                {dateError}
+              </p>
+            )}
           </div>
           <div>
             <label className={label} htmlFor={`${id}-slot`}>
