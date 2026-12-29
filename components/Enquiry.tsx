@@ -56,7 +56,7 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
         onClose={() => setReq(null)}
         onClick={(e) => e.target === ref.current && ref.current?.close()}
         aria-labelledby="enquiry-title"
-        className="sheet m-auto max-h-[92dvh] w-[min(40rem,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl bg-white p-0"
+        className="sheet m-auto max-h-[92dvh] w-[min(40rem,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl bg-white p-0 text-body"
       >
         {req && head && (
           <div className="p-6 sm:p-8">

@@ -18,7 +18,7 @@ const OPTIONS = [
     name: "Day boarding",
     href: "/day-boarding",
     line: "Stay on after lessons and go home with the day’s work done.",
-    list: ["After-school lunch included", "Supervised study and games"],
+    list: ["Until 5 PM, with lunch included", "Supervised study and games"],
   },
   {
     name: "Boarding",

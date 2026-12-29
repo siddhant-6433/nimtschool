@@ -30,7 +30,7 @@ export default function DayBoarding() {
     <>
       <Hero
         title="Day boarding"
-        text="Your child stays on after school for lunch, supervised study and games, and comes home with the evening free. It suits families where both parents work."
+        text="Your child stays on until 5 PM for lunch, supervised study and games, and comes home with the evening free. It suits families where both parents work."
         photo="track"
         alt="Marked running lanes beside the school building, lined with flower pots"
       >
@@ -74,7 +74,7 @@ export default function DayBoarding() {
           items={[
             {
               q: "Until what time can my child stay?",
-              a: "Ask the admissions office for the current day boarding hours, and tell them when you can collect your child.",
+              a: "Until 5 PM. The admissions office can tell you how collection works and whether a bus is available at that time.",
             },
             {
               q: "Is day boarding a separate fee?",
