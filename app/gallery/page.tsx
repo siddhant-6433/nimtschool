@@ -61,7 +61,7 @@ export default function Gallery() {
         >
           <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {s.photos.map(([name, text]) => (
-              <Photo key={name} name={name} alt={text} caption={text} />
+              <Photo sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" key={name} name={name} alt={text} caption={text} />
             ))}
           </div>
         </Section>
