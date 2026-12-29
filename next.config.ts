@@ -8,22 +8,9 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  // Allow access to remote image placeholder.
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**', // This allows any path under the hostname
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-        port: '',
-        pathname: '/**', // This allows any path under the hostname
-      },
-    ],
+  async redirects() {
+    // Old listings still link to /facilities.
+    return [{source: '/facilities', destination: '/campus', permanent: true}];
   },
   output: 'standalone',
   transpilePackages: ['motion'],

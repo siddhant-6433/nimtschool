@@ -1,142 +1,193 @@
-import React, { useState } from "react";
-import { Phone, ArrowRight, Menu, X } from "lucide-react";
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { EnquiryButton } from "@/components/Enquiry";
+import { NAV, SCHOOL } from "@/lib/school";
+
+function Menu({
+  name,
+  items,
+  path,
+}: {
+  name: string;
+  items: readonly { name: string; href: string }[];
+  path: string;
+}) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  const shut = () => ref.current?.removeAttribute("open");
+
+  useEffect(() => {
+    const out = (e: Event) => {
+      if (!ref.current?.contains(e.target as Node)) shut();
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && ref.current?.open) {
+        shut();
+        ref.current.querySelector("summary")?.focus();
+      }
+    };
+    document.addEventListener("click", out);
+    document.addEventListener("focusin", out);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("click", out);
+      document.removeEventListener("focusin", out);
+      document.removeEventListener("keydown", esc);
+    };
+  }, []);
+
+  const here = items.some((i) => i.href === path);
+  return (
+    <details ref={ref} className="group relative">
+      <summary
+        className={`flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-lg px-3 hover:bg-white/10 [&::-webkit-details-marker]:hidden ${here ? "text-sun" : ""}`}
+      >
+        {name}
+        <ChevronDown
+          aria-hidden
+          className="size-4 transition-transform group-open:rotate-180"
+        />
+      </summary>
+      <ul className="absolute left-0 top-full z-10 mt-2 w-60 rounded-xl bg-white p-2 text-ink shadow-xl">
+        {items.map((i) => (
+          <li key={i.href}>
+            <Link
+              href={i.href}
+              onClick={shut}
+              aria-current={i.href === path ? "page" : undefined}
+              className="block rounded-lg px-4 py-2.5 hover:bg-cream aria-[current]:font-semibold aria-[current]:text-brand"
+            >
+              {i.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 
 export default function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const navLinks = [
-    { label: "Why Boarding", href: "#why-boarding" },
-    { label: "Why NIMT", href: "#why-nimt" },
-    { label: "Facilities", href: "#facilities" },
-    { label: "Results", href: "#results" },
-  ];
-
-  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-      setMobileMenuOpen(false);
-    }
-  };
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [path]);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#1344e6] text-white shadow-md">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
-          
-          {/* Logo Section */}
-          <a href="#" className="flex items-center gap-3 group focus:outline-none">
-         <div className="flex items-center">
-  <img
-    src="/nimt-beacon-logo.webp"
-    alt="NIMT Beacon School"
-    className="h-14 w-auto object-contain"
-  />
-</div>
-            <div className="h-10 w-[1px] bg-white/20 hidden sm:block"></div>
-            <div className="hidden sm:flex flex-col text-left leading-none">
-              <span className="text-sm font-semibold text-white/95 uppercase tracking-wide">Delhi NCR</span>
-              <span className="text-xs text-[#93c5fd] font-medium mt-0.5">Co-Ed Boarding School</span>
-            </div>
-          </a>
+    <header
+      id="site-header"
+      className="on-blue sticky top-0 z-40 bg-brand text-white"
+    >
+      <div className="wrap flex h-20 items-center justify-between gap-4">
+        <Link id="navbar-logo" href="/" aria-label={`${SCHOOL.name}, home`}>
+          <Image
+            src="/photos/logo-white.webp"
+            alt=""
+            width={324}
+            height={273}
+            priority
+            className="h-14 w-auto"
+          />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={(e) => handleScroll(e, link.href)}
-                className="text-base font-semibold tracking-wide text-white/90 hover:text-white hover:underline underline-offset-4 transition-all duration-200"
+        <nav
+          id="desktop-nav"
+          aria-label="Main"
+          className="hidden items-center text-[0.95rem] font-medium xl:flex"
+        >
+          {NAV.map((n) =>
+            "items" in n ? (
+              <Menu key={n.name} name={n.name} items={n.items} path={path} />
+            ) : (
+              <Link
+                key={n.name}
+                href={n.href}
+                aria-current={n.href === path ? "page" : undefined}
+                className="flex min-h-11 items-center rounded-lg px-3 hover:bg-white/10 aria-[current]:text-sun"
               >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+                {n.name}
+              </Link>
+            ),
+          )}
+        </nav>
 
-          {/* Right Button Elements */}
-          <div className="hidden lg:flex items-center gap-4">
-            <a 
-              href="tel:+91XXXXXXXXXX" 
-              className="flex items-center gap-2 rounded-full border border-white/30 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10 transition-colors duration-200"
-            >
-              <Phone className="h-3.5 w-3.5" />
-              <span>+91-95999 31443
-</span>
-            </a>
-            <a
-              href="#admissions"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector("#admissions")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="rounded-full bg-white px-6 py-2.5 text-sm font-bold text-[#1344e6] hover:bg-blue-50 transition-all duration-200 shadow-sm flex items-center gap-1.5"
-            >
-              <span>Apply Now</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
-
-          {/* Mobile Menu Icon */}
-          <div className="md:hidden flex items-center gap-2">
-            <a
-              href="#admissions"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector("#admissions")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="rounded-full bg-white px-4 py-2 text-sm font-bold text-[#1344e6] hover:bg-blue-50 transition-all duration-200"
-            >
-              Apply
-            </a>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="rounded-lg p-2 hover:bg-white/10 text-white focus:outline-none focus:ring-2 focus:ring-white/50"
-              aria-label="Toggle Menu"
-            >
-              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-          </div>
-
+        <div className="flex items-center gap-2">
+          <a
+            id="cta-parent-login"
+            href={SCHOOL.parentLogin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden min-h-11 items-center rounded-lg px-3 text-[0.95rem] font-medium hover:bg-white/10 sm:flex"
+          >
+            Parent login
+          </a>
+          <EnquiryButton
+            id="cta-apply-now"
+            kind="apply"
+            className="min-h-11 rounded-lg bg-sun px-4 font-semibold text-ink hover:bg-white sm:px-5"
+          >
+            Apply now
+          </EnquiryButton>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-nav-panel"
+            onClick={() => setOpen(!open)}
+            className="min-h-11 rounded-lg px-3 font-semibold hover:bg-white/10 xl:hidden"
+          >
+            {open ? "Close" : "Menu"}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu Panel */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-[#1344e6] border-t border-white/10 px-4 pt-2 pb-6 space-y-3 animate-fade-in">
-          {navLinks.map((link) => (
+      {open && (
+        <nav
+          id="mobile-nav-panel"
+          aria-label="Main"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto bg-white pb-28 text-ink shadow-xl xl:hidden"
+        >
+          <div className="wrap grid gap-x-8 gap-y-6 py-6 sm:grid-cols-2">
+            {NAV.map((n) => (
+              <div key={n.name}>
+                {"items" in n ? (
+                  <>
+                    <p className="text-sm font-semibold text-body">{n.name}</p>
+                    <ul className="mt-1">
+                      {n.items.map((i) => (
+                        <li key={i.href}>
+                          <Link
+                            href={i.href}
+                            className="flex min-h-11 items-center text-lg font-semibold"
+                          >
+                            {i.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <Link
+                    href={n.href}
+                    className="flex min-h-11 items-center text-lg font-semibold"
+                  >
+                    {n.name}
+                  </Link>
+                )}
+              </div>
+            ))}
             <a
-              key={link.label}
-              href={link.href}
-              onClick={(e) => handleScroll(e, link.href)}
-              className="block rounded-lg px-3 py-2 text-lg font-semibold text-white hover:bg-white/10 transition-colors"
+              href={SCHOOL.parentLogin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-11 items-center text-lg font-semibold sm:hidden"
             >
-              {link.label}
-            </a>
-          ))}
-          <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
-            <a 
-              href="tel:+91XXXXXXXXXX" 
-              className="flex items-center justify-center gap-2 rounded-lg border border-white/30 py-3 text-base font-bold text-white hover:bg-white/10"
-            >
-              <Phone className="h-4.5 w-4.5" />
-              <span>Call +91-95999 31443
-</span>
-            </a>
-            <a
-              href="#admissions"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector("#admissions")?.scrollIntoView({ behavior: "smooth" });
-                setMobileMenuOpen(false);
-              }}
-              className="block text-center rounded-lg bg-white py-3 text-base font-bold text-[#1344e6] hover:bg-blue-50"
-            >
-              Apply Now
+              Parent login
             </a>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
