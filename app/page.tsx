@@ -49,7 +49,7 @@ const TILES = [
   ["/library", "library", "A library to read in", "A long reading table with shelves of books behind it", "md:col-span-2"],
   ["/sports", "meet-drill", "Sports on the lawn", "Students leaping in a pom-pom drill on the school lawn", "col-span-2"],
   ["/gallery", "independence-day", "Festivals together", "Young children in costume saluting on Independence Day in the school auditorium", "col-span-2"],
-  ["/achievements", "annual-function", "Evenings on stage", "Students in bright costume dancing on stage", "col-span-2"],
+  ["/gallery", "unity-dance", "A stage for everyone", "Students in blue and yellow costume dancing hand in hand on stage", "col-span-2"],
 ];
 
 const FAQS = QUESTIONS.filter((x) => x.home);

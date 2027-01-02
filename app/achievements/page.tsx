@@ -81,7 +81,7 @@ export default function Achievements() {
             name="annual-function"
             alt="Students in bright traditional costume dancing on stage"
             sizes="(min-width: 768px) 50vw, 100vw"
-            caption="A folk dance at the school function"
+            caption="Dandiya at Unity in Diversity, December 2025"
           />
           <Photo
             name="folk-dance"

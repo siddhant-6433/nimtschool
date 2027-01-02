@@ -59,6 +59,28 @@ export default function Sports() {
         </div>
       </Section>
       <Section
+        title="The year before"
+        text="On August 30, 2025, younger and older students lined up for their races in turn."
+      >
+        <div className="grid gap-x-6 gap-y-9 md:grid-cols-3">
+          <Photo
+            name="meet-2025-start"
+            alt="Five young children at the start line as the starter raises the clappers"
+            caption="Waiting for the clap"
+          />
+          <Photo
+            name="meet-2025-crouch"
+            alt="Six children crouched and ready to run, the starter behind them"
+            caption="Ready to run"
+          />
+          <Photo
+            name="meet-2025-ready"
+            alt="Four older students lined up to start as classmates and staff look on"
+            caption="The older students line up"
+          />
+        </div>
+      </Section>
+      <Section
         tone="cream"
         title="Kho kho on our lawn"
         text="On December 5 and 6, 2026, the school was the venue for the Ghaziabad Kho Kho Sanagam, an event by Divya Yogmay Yog Sports Federation."
