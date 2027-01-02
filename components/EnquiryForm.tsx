@@ -369,7 +369,7 @@ export default function EnquiryForm({
       <p className="text-sm sm:col-span-2">
         By sending this, you agree that the school office may call or WhatsApp
         you about it. See our{" "}
-        <Link className="link" href="/privacy">
+        <Link className="link" href="/privacy" target="_blank">
           privacy notice
         </Link>
         .
