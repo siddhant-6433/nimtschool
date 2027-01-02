@@ -52,7 +52,7 @@ function Menu({
           className="size-4 transition-transform group-open:rotate-180"
         />
       </summary>
-      <ul className="absolute left-0 top-full z-10 mt-2 w-60 rounded-xl bg-white p-2 text-ink shadow-xl">
+      <ul className="absolute left-0 top-full z-10 mt-2 w-64 rounded-xl bg-white p-2 text-ink shadow-xl">
         {items.map((i) => (
           <li key={i.href}>
             <Link
@@ -120,7 +120,7 @@ export default function Header() {
         <nav
           id="desktop-nav"
           aria-label="Main"
-          className="hidden items-center text-[0.95rem] font-medium xl:flex"
+          className="hidden items-center whitespace-nowrap text-[0.95rem] font-medium xl:flex"
         >
           {NAV.map((n) =>
             "items" in n ? (
@@ -138,7 +138,7 @@ export default function Header() {
           )}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 whitespace-nowrap">
           <a
             id="cta-parent-login"
             href={SCHOOL.parentLogin}

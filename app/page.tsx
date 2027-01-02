@@ -167,7 +167,7 @@ export default function Home() {
               />
               <Link
                 href={href}
-                className="absolute inset-0 flex items-end bg-gradient-to-t from-ink/80 via-ink/10 to-transparent p-4 text-base font-semibold leading-tight text-white sm:p-5 sm:text-lg"
+                className="absolute inset-0 flex items-end bg-gradient-to-t from-ink/80 to-transparent to-55% p-4 text-base font-semibold leading-tight text-white sm:p-5 sm:text-lg"
               >
                 {label}
               </Link>
