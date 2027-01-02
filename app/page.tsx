@@ -46,8 +46,9 @@ const TILES = [
   ["/campus", "campus-view", "Lawns and a playground", "The school lawn, trees and red brick building seen from above", "col-span-2 md:col-span-4 md:row-span-2"],
   ["/laboratories", "chemistry-lab", "Five laboratories", "Bottles and beakers on a bench in the chemistry laboratory", "md:col-span-2"],
   ["/library", "library", "A library to read in", "A long reading table with shelves of books behind it", "md:col-span-2"],
-  ["/gallery", "craft-table", "Things they made", "Primary students and their teachers around a table of handmade crafts", "col-span-2 md:col-span-3"],
-  ["/achievements", "annual-function", "Evenings on stage", "Students in bright costume dancing on stage", "col-span-2 md:col-span-3"],
+  ["/sports", "meet-drill", "Sports on the lawn", "Students leaping in a pom-pom drill on the school lawn", "col-span-2"],
+  ["/gallery", "independence-day", "Festivals together", "Young children in costume saluting on Independence Day in the school auditorium", "col-span-2"],
+  ["/achievements", "annual-function", "Evenings on stage", "Students in bright costume dancing on stage", "col-span-2"],
 ];
 
 const FAQS = QUESTIONS.filter((x) => x.home);

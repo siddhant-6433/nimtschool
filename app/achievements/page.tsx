@@ -64,7 +64,18 @@ export default function Achievements() {
           />
         </div>
       </Section>
-      <Section title="On stage">
+      <Section
+        title="Medals, trophies and certificates"
+        text="Students with their certificates, medals and trophies from the school’s annual athletic meet and the Ghaziabad yoga festival and state yoga championship."
+      >
+        <Photo
+          name="awards-2026"
+          alt="Students in uniform holding certificates and trophies in front of the athletic meet banner, with their teachers"
+          ratio="aspect-[4/3] sm:aspect-[21/9]"
+          sizes="100vw"
+        />
+      </Section>
+      <Section tone="cream" title="On stage">
         <div className="grid gap-8 md:grid-cols-2">
           <Photo
             name="annual-function"
@@ -73,10 +84,10 @@ export default function Achievements() {
             caption="A folk dance at the school function"
           />
           <Photo
-            name="prize-day"
-            alt="Students wearing medals on stage"
+            name="folk-dance"
+            alt="Students in red and gold costume holding a dance pose in the school auditorium"
             sizes="(min-width: 768px) 50vw, 100vw"
-            caption="Medals and applause"
+            caption="A folk dance on Independence Day"
           />
         </div>
       </Section>

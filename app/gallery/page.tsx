@@ -4,7 +4,7 @@ import { Hero, Invite, Photo, Section } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Photos of the campus, classrooms, hostel and celebrations at NIMT Beacon School, Ghaziabad.",
+    "Photos of festivals, the athletic meet, campus, classrooms and hostel at NIMT Beacon School, Ghaziabad.",
   alternates: { canonical: "/gallery" },
 };
 
@@ -12,12 +12,23 @@ const SETS = [
   {
     title: "Celebrations",
     photos: [
+      ["independence-day", "A salute on Independence Day"],
+      ["folk-dance", "A folk dance on Independence Day"],
+      ["independence-group", "After the Independence Day programme"],
+      ["janmashtami-2026", "Janmashtami, dressed for the part"],
+      ["janmashtami-lawn", "Janmashtami on the lawn"],
+      ["christmas-2026", "Christmas in the school auditorium"],
       ["annual-function", "Folk dance at the school function"],
       ["prize-day", "Prize giving"],
-      ["/photo-1427504494785-3a9ca7044f45.webp", "Janmashtami in the classroom"],
-      ["/photo-1564981797816-1043664bf78d.webp", "Janmashtami, dressed for the part"],
-      ["/photo-1544717305-2782549b5136.webp", "Christmas"],
       ["craft-table", "A display of craft by primary students"],
+    ],
+  },
+  {
+    title: "Athletic meet, November 2026",
+    photos: [
+      ["meet-start", "On the mark"],
+      ["meet-drill", "A drill with pom-poms"],
+      ["meet-watching", "Watching from the lawn"],
     ],
   },
   {
