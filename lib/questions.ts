@@ -111,7 +111,7 @@ export const QUESTIONS: Question[] = [
     topic: "Fees and transport",
     home: true,
     q: "How do I get the fees?",
-    a: "Ask for the fee sheet at the bottom of any page and it opens straight away. It lists school, transport, day boarding and boarding fees.",
+    a: "Press “Fee sheet” at the bottom of any page, leave your number and download it. It lists school, transport, day boarding and boarding fees.",
   },
   {
     topic: "Fees and transport",
