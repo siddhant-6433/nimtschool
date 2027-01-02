@@ -5,7 +5,7 @@ import { Hero, Invite, Photo, Section } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Sports",
   description:
-    "Sport at NIMT Beacon School, Ghaziabad: the annual athletic meet, running lanes and lawns, an inter-school athletics meet and an Asian shooting medallist.",
+    "Sport at NIMT Beacon School, Ghaziabad: the annual athletic meet, kho kho, running lanes and lawns, an inter-school athletics meet and an Asian shooting medallist.",
   alternates: { canonical: "/sports" },
 };
 
@@ -37,6 +37,18 @@ export default function Sports() {
             caption="Watching from the lawn"
           />
           <Photo
+            name="meet-bend"
+            alt="Three students running round a curve marked in white on the lawn"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            caption="Round the bend"
+          />
+          <Photo
+            name="meet-straight"
+            alt="Two young children running down the marked lanes as staff watch"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            caption="Down the straight"
+          />
+          <Photo
             name="awards-2026"
             alt="Students in uniform holding certificates and trophies in front of the athletic meet banner, with their teachers"
             className="md:col-span-2"
@@ -46,7 +58,29 @@ export default function Sports() {
           />
         </div>
       </Section>
-      <Section tone="cream" title="Space to move">
+      <Section
+        tone="cream"
+        title="Kho kho on our lawn"
+        text="On December 5 and 6, 2026, the school was the venue for the Ghaziabad Kho Kho Sanagam, an event by Divya Yogmay Yog Sports Federation."
+      >
+        <div className="grid gap-x-6 gap-y-9 md:grid-cols-3">
+          <Photo
+            name="kho-kho"
+            alt="Kho kho players in the middle of a chase on the school lawn, with spectators by the red brick building"
+            className="md:col-span-2"
+            ratio="aspect-[4/3] md:aspect-[3/2]"
+            sizes="(min-width: 768px) 66vw, 100vw"
+            caption="A chase in full run"
+          />
+          <Photo
+            name="kho-kho-lamp"
+            alt="Three guests lighting a lamp in front of a figure of Saraswati"
+            ratio="aspect-[4/3] md:aspect-auto md:h-[calc(100%-2.3rem)]"
+            caption="Lighting the lamp"
+          />
+        </div>
+      </Section>
+      <Section title="Space to move">
         <div className="grid gap-8 md:grid-cols-3">
           <Photo
             name="track-tall"
@@ -66,6 +100,7 @@ export default function Sports() {
         </div>
       </Section>
       <Section
+        tone="cream"
         title="Fifteen schools, two days, one meet"
         text="NIMT School hosted a two-day inter-school athletics meet at the Police Lines ground in Govindpuram. Our own students won the 800 metres and took second place in the 100 and 200 metres."
       >
