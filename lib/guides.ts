@@ -1,3 +1,4 @@
+import { DAY_BOARDING_END, LESSONS_END, START } from "@/lib/day";
 import { SCHOOL } from "@/lib/school";
 
 /** Long-form guides. Outside facts were checked on the date given. */
@@ -238,8 +239,8 @@ export const GUIDES: Guide[] = [
             table: {
               head: ["", "Day school", "Day boarding", "Boarding"],
               rows: [
-                ["Starts", "8:30 AM", "8:30 AM", "Up at 6 AM"],
-                ["Ends", "Afternoon", "5 PM", "Lights off by 10 PM"],
+                ["Starts", START, START, "Up at 6 AM"],
+                ["Ends", LESSONS_END, DAY_BOARDING_END, "Lights off by 10 PM"],
                 [
                   "Meals at school",
                   "Tiffin from home",

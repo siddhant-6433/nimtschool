@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Landing from "@/components/Landing";
 import { QUESTIONS } from "@/lib/questions";
+import { HOURS, clock } from "@/lib/day";
 
 export const metadata: Metadata = {
   title: "CBSE boarding school in Ghaziabad, Delhi NCR",
@@ -44,10 +45,10 @@ export default function BoardingLanding() {
       ]}
       dayTitle="A boarder’s day"
       day={[
-        ["6:00 AM", "Up, morning exercise and a bath"],
+        [clock(HOURS.wake, true), "Up, morning exercise and a bath"],
         ["7:45 AM", "Breakfast, then the bus to class"],
-        ["8:30 AM", "School with the rest of the class"],
-        ["2:00 PM", "Lunch"],
+        [clock(HOURS.start, true), "School with the rest of the class"],
+        [clock(HOURS.lessonsEnd, true), "Lunch"],
         ["2:30 PM", "Supervised study"],
         ["4:30 PM", "Games and sport"],
         ["6:00 PM", "Evening study"],

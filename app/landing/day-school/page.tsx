@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Landing from "@/components/Landing";
 import { QUESTIONS } from "@/lib/questions";
+import { DAY_BOARDING_END, LESSONS_END, START } from "@/lib/day";
 
 export const metadata: Metadata = {
   title: "CBSE day school in Avantika, Ghaziabad",
@@ -31,7 +32,7 @@ export default function DaySchoolLanding() {
         "CBSE, Pre-Nursery to Class 12",
         "Five laboratories and a library",
         "School bus, by distance",
-        "Day boarding until 5 PM, if you work late",
+        `Day boarding until ${DAY_BOARDING_END}, if you work late`,
       ]}
       programme="Day school"
       source="landing-day-school"
@@ -55,12 +56,12 @@ export default function DaySchoolLanding() {
       ]}
       dayTitle="Day school or day boarding"
       day={[
-        ["8:30 AM", "The school day begins"],
+        [START, "The school day begins"],
         ["Morning", "Lessons, laboratories and the library"],
-        ["Afternoon", "Day school children go home"],
+        [LESSONS_END, "Day school children go home"],
         ["After lessons", "Day boarders have lunch at school"],
         ["Then", "Homework in supervised study"],
-        ["Until 5 PM", "Games and play, then home with the work done"],
+        [`Until ${DAY_BOARDING_END}`, "Games and play, then home with the work done"],
       ]}
       film={{
         name: "parent-1",

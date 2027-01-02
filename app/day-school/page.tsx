@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EnquiryButton } from "@/components/Enquiry";
+import { DAY_BOARDING_END, LESSONS_END, START } from "@/lib/day";
 import { Faqs, Hero, Invite, Photo, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -57,7 +58,7 @@ export default function DaySchool() {
           items={[
             {
               q: "What are the school timings?",
-              a: "The day starts at 8:30 in the morning and children go home in the afternoon. The office will give you the exact finishing time for your child’s class.",
+              a: `The school day runs from ${START} to ${LESSONS_END}. If you need longer, day boarding runs until ${DAY_BOARDING_END}.`,
             },
             {
               q: "Can my child come by school bus?",

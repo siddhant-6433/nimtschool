@@ -6,10 +6,12 @@ import ClassFinder from "@/components/ClassFinder";
 import { EnquiryButton } from "@/components/Enquiry";
 import EnquiryForm from "@/components/EnquiryForm";
 import Framed from "@/components/Framed";
+import DayLengths from "@/components/DayLengths";
 import { Faqs, Hero, Lit, More, Photo, Section } from "@/components/ui";
 import Parents from "@/components/Parents";
 import { FaqSchema } from "@/components/Schema";
 import WhatsApp from "@/components/WhatsApp";
+import { DAY_BOARDING_END, LESSONS_END, START } from "@/lib/day";
 import { QUESTIONS } from "@/lib/questions";
 import { ADMISSION_STEPS, SCHOOL, STAGES } from "@/lib/school";
 import { VISIT_HOURS } from "@/lib/visit";
@@ -20,7 +22,7 @@ const WAYS = [
   {
     name: "Day school",
     href: "/day-school",
-    hours: "From 8:30 AM, home in the afternoon",
+    hours: `${START} to ${LESSONS_END}`,
     photo: "gate",
     alt: "The school’s yellow gatehouse and entrance",
     list: ["Pre-Nursery to Class 12", "School bus by distance"],
@@ -28,7 +30,7 @@ const WAYS = [
   {
     name: "Day boarding",
     href: "/day-boarding",
-    hours: "From 8:30 AM to 5 PM",
+    hours: `${START} to ${DAY_BOARDING_END}`,
     photo: "slides-tall",
     alt: "Blue and yellow slides on the lawn under a tree",
     list: ["Lunch at school", "Homework done, then time to play"],
@@ -73,13 +75,25 @@ export default function Home() {
         </WhatsApp>
       </Hero>
 
+      <section className="bg-[linear-gradient(90deg,var(--color-sun),var(--color-cream)_30%,var(--color-sky)_65%,#9dbde0)] text-ink">
+        <div className="wrap py-14 sm:py-20">
+          <h2 className="h2">You choose when the day ends</h2>
+          <p className="lede mt-4 max-w-2xl">
+            One school, three lengths of day. The classes and the teachers are
+            the same. What changes is how long your child stays.
+          </p>
+          <div className="mt-8">
+            <DayLengths />
+          </div>
+        </div>
+      </section>
+
       <Section
         title={
           <>
             Three ways to <Lit>be at school</Lit>
           </>
         }
-        text="The classes and the teachers are the same. What changes is how long your child stays."
         more={{ href: "/guides/day-school-or-boarding", name: "Which one suits us?" }}
       >
         <ul className="grid gap-5 lg:grid-cols-3">

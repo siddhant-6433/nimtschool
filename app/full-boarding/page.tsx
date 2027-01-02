@@ -11,6 +11,7 @@ import {
   Points,
   Section,
 } from "@/components/ui";
+import { HOURS, clock } from "@/lib/day";
 import { QUESTIONS } from "@/lib/questions";
 
 export const metadata: Metadata = {
@@ -24,13 +25,13 @@ export const metadata: Metadata = {
 const FAQS = QUESTIONS.filter((x) => x.topic === "Boarding");
 
 const DAY = [
-  ["6:00 AM", "Wake up"],
+  [clock(HOURS.wake, true), "Wake up"],
   ["6:30 AM", "Morning exercise"],
   ["7:00 AM", "Bath and get ready"],
   ["7:45 AM", "Breakfast"],
   ["8:10 AM", "Leave for school"],
-  ["8:30 AM", "School"],
-  ["2:00 PM", "Lunch"],
+  [clock(HOURS.start, true), "School"],
+  [clock(HOURS.lessonsEnd, true), "Lunch"],
   ["2:30 PM", "Supervised study"],
   ["4:30 PM", "Games and sport"],
   ["5:45 PM", "Evening snack"],

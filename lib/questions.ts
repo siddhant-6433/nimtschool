@@ -1,3 +1,4 @@
+import { DAY_BOARDING_END, LESSONS_END, START } from "@/lib/day";
 import { AGE_DATE } from "@/lib/ages";
 import { SCHOOL } from "@/lib/school";
 import { VISIT_HOURS } from "@/lib/visit";
@@ -75,12 +76,12 @@ export const QUESTIONS: Question[] = [
   {
     topic: "The school day",
     q: "What are the school timings?",
-    a: "The day starts at 8:30 in the morning. Day school children go home in the afternoon, and day boarders stay until 5 PM. The office will give you the exact finishing time for your child’s class.",
+    a: `The school day runs from ${START} to ${LESSONS_END}. Day boarders stay until ${DAY_BOARDING_END}.`,
   },
   {
     topic: "The school day",
     q: "What happens in day boarding?",
-    a: "After lessons your child has lunch at school, finishes homework in supervised study and has time to play. They go home at 5 PM with the day’s work done.",
+    a: `After lessons your child has lunch at school, finishes homework in supervised study and has time to play. They go home at ${DAY_BOARDING_END} with the day’s work done.`,
   },
   {
     topic: "The school day",
