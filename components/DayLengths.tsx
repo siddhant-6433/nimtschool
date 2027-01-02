@@ -43,8 +43,9 @@ const DAYS: {
     after: "Home with homework done",
     parts: [
       { from: start, to: lessonsEnd, name: "The same school day" },
-      { from: lessonsEnd, to: dayBoardingEnd, name: "Lunch, homework, play" },
+      { from: 14.6, to: 16.6, name: "Homework, play" },
     ],
+    meals: [14.25],
   },
   {
     name: "Boarding",
@@ -79,7 +80,7 @@ export default function DayLengths() {
         {TICKS.map((h, i) => (
           <span
             key={h}
-            className={`absolute bottom-0 flex flex-col gap-1 text-sm font-medium leading-none after:h-2 after:w-0.5 after:rounded after:bg-ink/60 ${i === 0 ? "items-start" : "-translate-x-1/2 items-center"} ${i % 2 ? "max-lg:hidden" : ""}`}
+            className={`absolute bottom-0 flex flex-col gap-1 whitespace-nowrap text-sm font-medium leading-none after:h-2 after:w-0.5 after:rounded after:bg-ink/60 ${i === 0 ? "items-start" : "-translate-x-1/2 items-center"} ${i % 2 ? "max-lg:hidden" : ""}`}
             style={{ left: at(h) }}
           >
             {clock(h)}
@@ -95,10 +96,10 @@ export default function DayLengths() {
             >
               <h3 className="text-xl font-bold sm:text-2xl">{d.name}</h3>
               <p className="font-semibold">{d.hours}</p>
-              {d.meals && (
+              {!d.after && (
                 <p aria-hidden className="ml-auto flex items-center gap-2 text-sm font-medium">
-                  <span className="grid size-6 place-items-center rounded-full bg-white">
-                    <Utensils className="size-3.5" />
+                  <span className="grid size-3 place-items-center rounded-full bg-white sm:size-6">
+                    <Utensils className="hidden size-3.5 sm:block" />
                   </span>
                   A meal together
                 </p>
@@ -112,7 +113,7 @@ export default function DayLengths() {
               {d.parts.map((p, i) => (
                 <span
                   key={p.from}
-                  className={`absolute inset-y-0 hidden items-center whitespace-nowrap text-[0.95rem] font-medium xl:flex ${d.bar.split(" ")[1]} ${i && p.from === lessonsEnd ? "before:mr-3 before:h-8 before:w-0.5 before:bg-ink/60" : p.from === start || p.from === wake ? "pl-6" : "justify-center"}`}
+                  className={`absolute inset-y-0 hidden items-center whitespace-nowrap text-[0.95rem] font-medium xl:flex ${d.bar.split(" ")[1]} ${p.from === start || p.from === wake ? "pl-6" : "justify-center"}`}
                   style={{ left: at(p.from), width: `calc(${at(p.to)} - ${at(p.from)})` }}
                 >
                   {p.name}
