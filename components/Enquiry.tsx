@@ -30,7 +30,7 @@ const HEAD: Record<EnquiryKind, { title: string; text: string; source: string }>
     },
     fees: {
       title: "Get the fee sheet",
-      text: "The 2026-27 sheet lists school, transport, day boarding and boarding fees. Ask the office for any change in 2027-28.",
+      text: "School, transport, day boarding and boarding fees for children joining in 2027-28.",
       source: "footer-fee-download",
     },
     question: {

@@ -46,7 +46,7 @@ const DOCUMENTS: Row[] = [
 ];
 
 const ACADEMICS: Row[] = [
-  { label: "Fee structure (2026-27)", value: "View the PDF", href: "/fee.pdf" },
+  { label: "Fee structure (2027-28)", value: "View the PDF", href: "/fee.pdf" },
   { label: "Annual academic calendar" },
   { label: "School management committee (SMC)" },
   { label: "Parent teacher association (PTA) members" },

@@ -32,6 +32,7 @@ const PARTS: [string, string[]][] = [
     "Cookies",
     [
       "This website uses tools from Google that count visits and show which advertisements bring people here. They can set cookies. You can block or clear cookies in your browser and the website will still work.",
+      "Some films of parents play from YouTube. YouTube is only loaded when you press play, and it can then set its own cookies.",
     ],
   ],
   [

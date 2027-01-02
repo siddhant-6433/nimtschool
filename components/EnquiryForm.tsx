@@ -136,8 +136,12 @@ export default function EnquiryForm({
           </>
         )}
         {kind === "fees" && (
-          <a href="/fee.pdf" className="btn btn-brand mt-5" download>
-            Download the 2026-27 fee sheet (PDF)
+          <a
+            href="/fee.pdf"
+            className="btn btn-brand mt-5"
+            download="NIMT Beacon School fees 2027-28.pdf"
+          >
+            Download the 2027-28 fee sheet (PDF)
           </a>
         )}
         {kind !== "fees" && (

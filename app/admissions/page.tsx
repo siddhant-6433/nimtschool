@@ -38,7 +38,7 @@ const FEES = [
   },
   {
     title: "Paid separately",
-    text: "Uniform, books, trips and outside examinations.",
+    text: "Uniform, books, trips, outside examinations and optional paid programmes. In Classes 9 to 12, CBSE’s own registration and exam fees too.",
   },
 ];
 

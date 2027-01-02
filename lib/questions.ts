@@ -111,7 +111,7 @@ export const QUESTIONS: Question[] = [
     topic: "Fees and transport",
     home: true,
     q: "How do I get the fees?",
-    a: "Press “Fee sheet” at the bottom of any page, leave your number and download it. It lists school, transport, day boarding and boarding fees.",
+    a: "Press “Fee sheet” at the bottom of any page, leave your number and download the 2027-28 sheet. It lists school, transport, day boarding and boarding fees.",
   },
   {
     topic: "Fees and transport",
@@ -126,7 +126,7 @@ export const QUESTIONS: Question[] = [
   {
     topic: "Fees and transport",
     q: "What is not included in the school fee?",
-    a: "Uniform, books, trips and outside examinations are separate. So are transport, day boarding and boarding, for families who choose them.",
+    a: "Uniform, books, trips, outside examinations and optional paid programmes are separate, and so are CBSE’s own fees in Classes 9 to 12. Transport, day boarding and boarding are added for families who choose them.",
   },
   {
     topic: "Fees and transport",

@@ -5,7 +5,8 @@ import Chairman from "@/components/Chairman";
 import ClassFinder from "@/components/ClassFinder";
 import { EnquiryButton } from "@/components/Enquiry";
 import EnquiryForm from "@/components/EnquiryForm";
-import { Clip, Faqs, Hero, Lit, More, Photo, Section } from "@/components/ui";
+import { Faqs, Hero, Lit, More, Photo, Section } from "@/components/ui";
+import Parents from "@/components/Parents";
 import { FaqSchema } from "@/components/Schema";
 import WhatsApp from "@/components/WhatsApp";
 import { QUESTIONS } from "@/lib/questions";
@@ -193,27 +194,9 @@ export default function Home() {
             Parents, <Lit>in their own words</Lit>
           </>
         }
-        text="Three families spoke to us on camera. Press play to hear them."
+        text="Parents talk about the school, most of them in Hindi. Under each film is what they say, in short."
       >
-        <div className="grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 md:grid-cols-3">
-          {[
-            ["1", "Vivan’s parent", "Class 5"],
-            ["2", "Kavyansh’s parent", "Class 11"],
-            ["3", "Vani’s parent", "Class 5"],
-          ].map(([n, who, cls]) => (
-            <figure key={n}>
-              <Clip
-                name={`parent-${n}`}
-                poster={`/clips/parent-${n}.jpg`}
-                label={`${who}, ${cls}, talks about the school`}
-                className="aspect-[4/5]"
-              />
-              <figcaption className="mt-3">
-                <span className="font-semibold text-ink">{who}</span>, {cls}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <Parents />
       </Section>
 
       <section className="bg-cream">
