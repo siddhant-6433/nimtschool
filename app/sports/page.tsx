@@ -1,137 +1,136 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Hero, Invite, Photo, Section } from "@/components/ui";
 
-import React, { useState } from "react";
-import InquiryForm from "@/components/InquiryForm";
-import { Target, Activity, Award, ShieldCheck, HelpCircle, ChevronRight } from "lucide-react";
+export const metadata: Metadata = {
+  title: "Sports",
+  description:
+    "Sport at NIMT Beacon School, Ghaziabad: the annual athletic meet, kho kho, running lanes and lawns, an inter-school athletics meet and an Asian shooting medallist.",
+  alternates: { canonical: "/sports" },
+};
 
 export default function Sports() {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  const toggleFaq = (idx: number) => {
-    setOpenFaq(openFaq === idx ? null : idx);
-  };
-
-  const sportsFaqs = [
-    {
-      q: "Who conducts the coaching at the Indoor Shooting Range?",
-      a: "Our range is managed by state-certified weapon instructors and former national marksmen. Safety regulations are absolute: students always train under direct supervision using safety goggles.",
-    },
-    {
-      q: "What other major sports training turfs are on campus?",
-      a: "We feature a FIFA-approved grass football turf, professional net cricket practice lanes with bowling ball machines, and  synthetic composite basketball courts.",
-    },
-    {
-      q: "Do you support students participating in state tournaments?",
-      a: "Yes! NIMT scholars actively compete in CBSE State Leagues, national level shooting events, and district school meets. We cover complete logistics and coaching.",
-    },
-  ];
-
   return (
-    <div id="subpage-sports" className="pt-24 bg-white min-h-screen">
-      {/* Hero */}
-      <section className="relative py-24 bg-slate-950 text-white overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src="https://picsum.photos/seed/sports_running_track/1600/600"
-            alt="Young athletes training on running track"
-            className="w-full h-full object-cover opacity-20"
-            referrerPolicy="no-referrer"
+    <>
+      <Hero
+        path="/sports"
+        title="Sports"
+        text="Children run, climb and play every day, and some of them go a long way with it."
+        photo="meet-start"
+        alt="A student crouched at the start line on the school lawn with staff standing by"
+      />
+      <Section
+        title="The annual athletic meet"
+        text="On November 14, 2026, the school lawn was marked into lanes for races and drills."
+      >
+        <div className="grid gap-x-6 gap-y-9 md:grid-cols-2">
+          <Photo
+            name="meet-drill"
+            alt="Students in white shirts leaping with pom-poms on the lawn"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            caption="A drill with pom-poms"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent" />
+          <Photo
+            name="meet-watching"
+            alt="Students sitting together on the lawn, watching the meet"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            caption="Watching from the lawn"
+          />
+          <Photo
+            name="meet-bend"
+            alt="Three students running round a curve marked in white on the lawn"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            caption="Round the bend"
+          />
+          <Photo
+            name="meet-straight"
+            alt="Two young children running down the marked lanes as staff watch"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            caption="Down the straight"
+          />
+          <Photo
+            name="awards-2026"
+            alt="Students in uniform holding certificates and trophies in front of the athletic meet banner, with their teachers"
+            className="md:col-span-2"
+            ratio="aspect-[4/3] sm:aspect-[21/9]"
+            sizes="100vw"
+            caption="Certificates and trophies from the athletic meet and the Ghaziabad yoga festival and state yoga championship"
+          />
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 text-center space-y-4">
-          <span className="text-[#fffc4d] text-xs font-black uppercase tracking-widest bg-white/5 px-4 py-2 rounded-full border border-white/10">
-            NIMT Sports Perfection
-          </span>
-          <h1 className="text-4xl sm:text-6xl font-serif font-black tracking-tight leading-tight">
-            Elite Sports Academy
-          </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-medium font-sans animate-pulse">
-            State-certified Indoor Shooting Range,  football turf, cricket nets, basketball courts, and martial arts academies.
-          </p>
+      </Section>
+      <Section
+        title="The year before"
+        text="On August 30, 2025, younger and older students lined up for their races in turn."
+      >
+        <div className="grid gap-x-6 gap-y-9 md:grid-cols-3">
+          <Photo
+            name="meet-2025-start"
+            alt="Five young children at the start line as the starter raises the clappers"
+            caption="Waiting for the clap"
+          />
+          <Photo
+            name="meet-2025-crouch"
+            alt="Six children crouched and ready to run, the starter behind them"
+            caption="Ready to run"
+          />
+          <Photo
+            name="meet-2025-ready"
+            alt="Four older students lined up to start as classmates and staff look on"
+            caption="The older students line up"
+          />
         </div>
-      </section>
-
-      {/* Content */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            <div className="lg:col-span-2 space-y-12">
-              <div className="space-y-4">
-                <h2 className="font-serif font-black text-2xl sm:text-3xl text-slate-955">
-                  Building Healthy Bodies, Team Grit & Competitive Drive
-                </h2>
-                <p className="text-sm text-slate-500 leading-relaxed font-sans">
-                  At NIMT Beacon, sports excellence is not an afterthought—it is a core pillar. Under the guidance of professional physical coaches, students are trained to master visual focus, athletic strength, strategic intelligence, and teamwork.
-                </p>
-              </div>
-
-              {/* Sports specs card list */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {[
-                  {
-                    name: "Indoor Shooting Range",
-                    desc: "Ghaziabad\\'s finest Olympic-style indoor firing range for 10-meter air rifle and air pistol training. Managed with top safety layers.",
-                    icon: Target,
-                  },
-                  {
-                    name: "Professional Turf Football",
-                    desc: "An incredible expansive green pitch supporting inter-school soccer drill formats and tournaments year-round.",
-                    icon: Activity,
-                  },
-                  {
-                    name: "Cricket Lane Practice",
-                    desc: "Excellent grass nets and bowling ball machines to refine batting stances and bowling paces.",
-                    icon: Award,
-                  },
-                  {
-                    name: "Self Defense & Martial Arts",
-                    desc: "Taekwondo, judo, and karate training modules to build physical agility, discipline, and core confidence.",
-                    icon: ShieldCheck,
-                  },
-                ].map((item, idx) => (
-                  <div key={idx} className="bg-slate-50 rounded-2xl p-6 border border-slate-200">
-                    <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-[#0041f5] mb-4">
-                      <item.icon className="w-5 h-5 animate-bounce" />
-                    </div>
-                    <h4 className="font-serif font-bold text-slate-900 text-sm mb-1">{item.name}</h4>
-                    <p className="text-xs text-slate-550 leading-relaxed font-sans">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
-
-              {/* FAQs */}
-              <div className="space-y-6">
-                <h3 className="font-serif font-black text-xl text-slate-900">Sports Program FAQs</h3>
-                <div className="space-y-3">
-                  {sportsFaqs.map((faq, idx) => (
-                    <div key={idx} className="bg-slate-50 rounded-xl overflow-hidden border border-slate-200/50">
-                      <button
-                        onClick={() => toggleFaq(idx)}
-                        className="w-full px-5 py-4 text-left flex items-center justify-between font-serif font-bold text-sm text-slate-950"
-                      >
-                        <span>{faq.q}</span>
-                        <ChevronRight className="w-4 h-4 text-blue-500 shrink-0" />
-                      </button>
-                      {openFaq === idx && (
-                        <div className="px-5 pb-4 text-xs font-sans text-slate-600 border-t border-slate-100 pt-2 leading-relaxed">
-                          {faq.a}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-1">
-              <div className="sticky top-28">
-                <InquiryForm pageTitle="NIMT Sports Programs" />
-              </div>
-            </div>
-          </div>
+      </Section>
+      <Section
+        tone="cream"
+        title="Kho kho on our lawn"
+        text="On December 5 and 6, 2026, the school was the venue for the Ghaziabad Kho Kho Sanagam, an event by Divya Yogmay Yog Sports Federation."
+      >
+        <div className="grid gap-x-6 gap-y-9 md:grid-cols-3">
+          <Photo
+            name="kho-kho"
+            alt="Kho kho players in the middle of a chase on the school lawn, with spectators by the red brick building"
+            className="md:col-span-2"
+            ratio="aspect-[4/3] md:aspect-[3/2]"
+            sizes="(min-width: 768px) 66vw, 100vw"
+            caption="A chase in full run"
+          />
+          <Photo
+            name="kho-kho-lamp"
+            alt="Three guests lighting a lamp in front of a figure of Saraswati"
+            ratio="aspect-[4/3] md:aspect-auto md:h-[calc(100%-2.3rem)]"
+            caption="Lighting the lamp"
+          />
         </div>
-      </section>
-    </div>
+      </Section>
+      <Section title="Space to move">
+        <div className="grid gap-8 md:grid-cols-3">
+          <Photo
+            name="track-tall"
+            alt="Running lanes numbered one to three"
+            caption="Marked running lanes"
+          />
+          <Photo
+            name="big-lawn"
+            alt="The large lawn"
+            caption="An open lawn for games"
+          />
+          <Photo
+            name="hostel-morning"
+            alt="Boarders doing morning exercise on the grass"
+            caption="Boarders start the day with exercise"
+          />
+        </div>
+      </Section>
+      <Section
+        tone="cream"
+        title="Fifteen schools, two days, one meet"
+        text="NIMT School hosted a two-day inter-school athletics meet at the Police Lines ground in Govindpuram. Our own students won the 800 metres and took second place in the 100 and 200 metres."
+      >
+        <Link href="/achievements" className="link">
+          Read about the meet and our Asian silver medallist
+        </Link>
+      </Section>
+      <Invite />
+    </>
   );
 }

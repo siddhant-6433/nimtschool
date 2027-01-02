@@ -3,10 +3,8 @@
 # The main website is a Next.js app (built by @netlify/plugin-nextjs, which
 # provisions serverless functions for SSR + the /api/chat route).
 #
-# The pre-built Vite boarding landing page lives as static assets in
-# public/landing/boarding/ and is served verbatim at /landing/boarding/.
-# Kushal's Next.js source has no route for that path, so the static files
-# take precedence; the rewrite below covers the bare directory URL.
+# The advertising pages at /landing/boarding and /landing/day-school are pages of
+# the same app, in app/landing.
 
 [build]
   command = "npm run build"
@@ -17,14 +15,3 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
-
-# Serve the static landing SPA index for its directory URL.
-[[redirects]]
-  from = "/landing/boarding"
-  to = "/landing/boarding/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/landing/boarding/"
-  to = "/landing/boarding/index.html"
-  status = 200
