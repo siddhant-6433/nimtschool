@@ -8,12 +8,14 @@ export const metadata: Metadata = {
   description:
     "CBSE day school in Avantika, Ghaziabad, from Pre-Nursery to Class 12, with laboratories, a library, a playground and school transport.",
   alternates: { canonical: "/day-school" },
+  openGraph: { images: ["/share/day-school.jpg"] },
 };
 
 export default function DaySchool() {
   return (
     <>
       <Hero
+        path="/day-school"
         title="Day school"
         text="A full school day of lessons, laboratories, books and play, from Pre-Nursery to Class 12. Your child is home in the afternoon."
         photo="gate"
@@ -21,6 +23,12 @@ export default function DaySchool() {
       >
         <EnquiryButton kind="apply" programme="Day school" className="btn btn-sun">
           Apply for day school
+        </EnquiryButton>
+        <EnquiryButton
+          kind="visit"
+          className="btn btn-line hover:bg-white hover:text-brand"
+        >
+          Book a visit
         </EnquiryButton>
       </Hero>
 
@@ -49,7 +57,7 @@ export default function DaySchool() {
           items={[
             {
               q: "What are the school timings?",
-              a: "The admissions office will give you the current hours for your child’s class when you call or visit.",
+              a: "The day starts at 8:30 in the morning and children go home in the afternoon. The office will give you the exact finishing time for your child’s class.",
             },
             {
               q: "Can my child come by school bus?",

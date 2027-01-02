@@ -12,6 +12,7 @@ export default function Achievements() {
   return (
     <>
       <Hero
+        path="/achievements"
         title="Achievements"
         text="Medals, meets and moments on stage, with the newspaper cuttings to go with them."
         photo="prize-day"

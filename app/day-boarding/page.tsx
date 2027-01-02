@@ -29,6 +29,7 @@ export default function DayBoarding() {
   return (
     <>
       <Hero
+        path="/day-boarding"
         title="Day boarding"
         text="Your child stays on until 5 PM for lunch, supervised study and games, and comes home with the evening free. It suits families where both parents work."
         photo="track"
@@ -40,6 +41,12 @@ export default function DayBoarding() {
           className="btn btn-sun"
         >
           Apply for day boarding
+        </EnquiryButton>
+        <EnquiryButton
+          kind="visit"
+          className="btn btn-line hover:bg-white hover:text-brand"
+        >
+          Book a visit
         </EnquiryButton>
       </Hero>
 

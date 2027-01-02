@@ -10,8 +10,9 @@ import {
 } from "react";
 import EnquiryForm, { type EnquiryKind } from "@/components/EnquiryForm";
 import { SCHOOL } from "@/lib/school";
+import { VISIT_HOURS } from "@/lib/visit";
 
-type Request = { kind: EnquiryKind; programme?: string };
+type Request = { kind: EnquiryKind; programme?: string; childClass?: string };
 
 const Ctx = createContext<(r: Request) => void>(() => {});
 
@@ -24,13 +25,18 @@ const HEAD: Record<EnquiryKind, { title: string; text: string; source: string }>
     },
     visit: {
       title: "Book a campus visit",
-      text: "Pick a day that suits you. The office will call to confirm the time.",
+      text: `${VISIT_HOURS}. Pick a day and an hour, and the office will call to confirm.`,
       source: "book-visit-modal",
     },
     fees: {
       title: "Get the fee sheet",
       text: "The 2026-27 sheet lists school, transport, day boarding and boarding fees. Ask the office for any change in 2027-28.",
       source: "footer-fee-download",
+    },
+    question: {
+      title: "Ask a question",
+      text: "Write it here and the school office will call you with the answer.",
+      source: "question-form",
     },
   };
 
@@ -76,6 +82,7 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
             <EnquiryForm
               kind={req.kind}
               programme={req.programme}
+              childClass={req.childClass}
               source={head.source}
             />
           </div>
@@ -88,6 +95,7 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
 export function EnquiryButton({
   kind,
   programme,
+  childClass,
   className = "",
   id,
   children,
@@ -98,7 +106,7 @@ export function EnquiryButton({
       type="button"
       id={id}
       className={className}
-      onClick={() => open({ kind, programme })}
+      onClick={() => open({ kind, programme, childClass })}
     >
       {children}
     </button>

@@ -1,6 +1,15 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { EnquiryButton } from "@/components/Enquiry";
+import { Trail } from "@/components/Schema";
+import WhatsApp from "@/components/WhatsApp";
 import { SCHOOL } from "@/lib/school";
+
+/** The beam from the school's logo, laid behind the words that matter. */
+export function Lit({ children }: { children: React.ReactNode }) {
+  return <span className="lit">{children}</span>;
+}
 
 /** Blue page top with the photo beside it and the beam between them. */
 export function Hero({
@@ -9,6 +18,7 @@ export function Hero({
   photo,
   alt,
   big = false,
+  path,
   children,
 }: {
   title: string;
@@ -16,10 +26,13 @@ export function Hero({
   photo: string;
   alt: string;
   big?: boolean;
+  /** The page's own address, for the trail search engines show. */
+  path?: string;
   children?: React.ReactNode;
 }) {
   return (
     <section className="on-blue relative isolate overflow-hidden bg-brand text-white">
+      {path && <Trail name={title} path={path} />}
       <div className="relative lg:absolute lg:inset-y-0 lg:left-[46%] lg:right-0">
         <div className="beam absolute inset-0 translate-y-6 lg:-left-[14%] lg:translate-y-0" aria-hidden />
         <div
@@ -59,22 +72,72 @@ export function Section({
   text,
   id,
   tone = "white",
+  more,
   children,
 }: {
-  title?: string;
+  title?: React.ReactNode;
   text?: string;
   id?: string;
-  tone?: "white" | "cream";
+  tone?: "white" | "cream" | "sky";
+  /** A link to the full page, beside the heading. */
+  more?: { href: string; name: string };
   children: React.ReactNode;
 }) {
+  const tones = { white: "", cream: "bg-cream", sky: "bg-sky" };
   return (
-    <section id={id} className={tone === "cream" ? "bg-cream" : ""}>
+    <section id={id} className={tones[tone]}>
       <div className="wrap py-14 sm:py-20">
-        {title && <h2 className="h2 max-w-2xl">{title}</h2>}
-        {text && <p className="lede mt-4 max-w-2xl">{text}</p>}
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <div className="max-w-2xl">
+            {title && <h2 className="h2">{title}</h2>}
+            {text && <p className="lede mt-4">{text}</p>}
+          </div>
+          {more && <More href={more.href}>{more.name}</More>}
+        </div>
         <div className={title ? "mt-9" : ""}>{children}</div>
       </div>
     </section>
+  );
+}
+
+export function More({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className="group inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline-offset-4 hover:underline"
+    >
+      {children}
+      <ArrowRight
+        aria-hidden
+        className="size-5 transition-transform group-hover:translate-x-1"
+      />
+    </Link>
+  );
+}
+
+/** Short points side by side, each under its own heading. */
+export function Points({
+  items,
+  tone = "bg-white",
+}: {
+  items: { title: string; text: string }[];
+  tone?: string;
+}) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((p) => (
+        <li key={p.title} className={`rounded-2xl p-7 ${tone}`}>
+          <h3 className="text-xl font-bold">{p.title}</h3>
+          <p className="mt-2 leading-relaxed">{p.text}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -169,8 +232,8 @@ export function Invite({
         <div>
           <h2 className="h2">{title}</h2>
           <p className="mt-3 max-w-xl text-lg">
-            Admissions are open for {SCHOOL.session}. Bring your child, walk
-            round and ask us anything.
+            Admissions are open for {SCHOOL.session}. Pick a day and an hour,
+            bring your child and ask us anything.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -184,6 +247,9 @@ export function Invite({
           >
             Apply now
           </EnquiryButton>
+          <WhatsApp className="btn btn-line hover:bg-white hover:text-brand">
+            WhatsApp us
+          </WhatsApp>
         </div>
       </div>
     </section>

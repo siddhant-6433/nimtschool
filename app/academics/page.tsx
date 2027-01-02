@@ -33,6 +33,7 @@ export default function Academics() {
   return (
     <>
       <Hero
+        path="/academics"
         title="Academics"
         text={`We teach the CBSE curriculum and are affiliated up to Class 12 (affiliation number ${SCHOOL.affiliationNo}). Lessons move from play, to projects, to board exam practice as children grow.`}
         photo="biology-lab"

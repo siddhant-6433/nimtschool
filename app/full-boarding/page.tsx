@@ -1,13 +1,27 @@
 import type { Metadata } from "next";
 import { EnquiryButton } from "@/components/Enquiry";
-import { Clip, Faqs, Hero, Invite, Photo, Section } from "@/components/ui";
+import { FaqSchema } from "@/components/Schema";
+import {
+  Clip,
+  Faqs,
+  Hero,
+  Invite,
+  Lit,
+  Photo,
+  Points,
+  Section,
+} from "@/components/ui";
+import { QUESTIONS } from "@/lib/questions";
 
 export const metadata: Metadata = {
   title: "Boarding school in Ghaziabad",
   description:
     "Boarding at NIMT Beacon School, Ghaziabad: a CBSE school with a hostel, daily meals, supervised study and sport. See a boarder’s day hour by hour.",
   alternates: { canonical: "/full-boarding" },
+  openGraph: { images: ["/share/boarding.jpg"] },
 };
+
+const FAQS = QUESTIONS.filter((x) => x.topic === "Boarding");
 
 const DAY = [
   ["6:00 AM", "Wake up"],
@@ -30,6 +44,7 @@ export default function Boarding() {
   return (
     <>
       <Hero
+        path="/full-boarding"
         title="Boarding"
         text="A bed of their own, friends down the corridor and a routine that holds the day together. Boarders study at the same CBSE school as our day students."
         photo="hostel-morning"
@@ -78,42 +93,69 @@ export default function Boarding() {
         </ol>
       </Section>
 
-      <Section title="In the hostel">
-        <div className="grid gap-8 md:grid-cols-3">
+      <Section
+        title={
+          <>
+            In <Lit>the hostel</Lit>
+          </>
+        }
+      >
+        <div className="grid gap-x-6 gap-y-9 lg:grid-cols-[3fr_2fr]">
           <Photo
-            name="hostel-room"
-            alt="A boarder folding clothes on her bed in a hostel room"
-            caption="Rooms come with a bed and a side cupboard. Choose AC or non-AC."
+            name="hostel-room-wide"
+            alt="A hostel room with three made beds, chairs at a long desk, a side cupboard and a door to the next room"
+            ratio="aspect-[5/4] lg:aspect-auto lg:h-[calc(100%-2.3rem)]"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            caption="A room for three, with a long desk. Choose AC or non-AC."
           />
-          <Photo
-            name="hostel-meal"
-            alt="Boarders in uniform eating breakfast together"
-            caption="Boarders eat breakfast, lunch, an evening snack and dinner together."
-          />
-          <Photo
-            name="school-bus"
-            alt="Students in uniform climbing into the yellow school bus"
-            caption="After breakfast the bus takes boarders to class."
-          />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+            <Photo
+              name="hostel-meal"
+              alt="Boarders in uniform eating together at a long table"
+              ratio="aspect-[3/2]"
+              caption="Breakfast, lunch, an evening snack and dinner, together"
+            />
+            <Photo
+              name="school-bus"
+              alt="Students in uniform climbing into the yellow school bus"
+              ratio="aspect-[3/2]"
+              caption="After breakfast the bus takes boarders to class"
+            />
+          </div>
         </div>
       </Section>
 
-      <Section tone="cream" title="Before you decide">
-        <Faqs
+      <Section
+        tone="sky"
+        title={
+          <>
+            Is your child <Lit>ready to board?</Lit>
+          </>
+        }
+        text="Children settle sooner when they have helped to choose. A few things to try before you decide."
+      >
+        <Points
           items={[
             {
-              q: "Can we see the hostel first?",
-              a: "Please do. Book a visit, see a room and the dining area, and meet the people who look after the children.",
+              title: "A few nights away",
+              text: "Let them stay with grandparents or cousins without you. How they talk about it afterwards tells you a lot.",
             },
             {
-              q: "What does boarding cost?",
-              a: "The fee depends on the room you choose and is charged with the school fee for your child’s class. The fee sheet lists every amount.",
+              title: "Small jobs of their own",
+              text: "Folding clothes, packing a bag, getting up to an alarm. Boarders do these every day, and practice makes the first week easier.",
             },
             {
-              q: "Which classes can board?",
-              a: "Ask the admissions office about your child’s class. They will also talk to you and your child about whether boarding is the right step now.",
+              title: "A visit together",
+              text: "Let your child ask the questions. Where do I sleep? Who do I go to at night? What is for dinner?",
             },
           ]}
+        />
+      </Section>
+
+      <Section tone="cream" title="Before you decide">
+        <FaqSchema items={FAQS} />
+        <Faqs
+          items={FAQS}
         />
       </Section>
       <Invite title="See a room, meet the boarders" programme="Boarding" />

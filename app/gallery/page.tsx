@@ -48,6 +48,7 @@ export default function Gallery() {
   return (
     <>
       <Hero
+        path="/gallery"
         title="Gallery"
         text="The school as it is: festivals, lessons, lawns and the hostel."
         photo="annual-function"

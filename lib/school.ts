@@ -11,9 +11,12 @@ export const SCHOOL = {
   phoneHref: "tel:+919599931443",
   whatsapp:
     "https://wa.me/919599931443?text=Hello%20NIMT%20Beacon%20School%20Admissions",
+  apply: "https://uni.nimt.ac.in/apply/beacon", // UniOS application form
   email: "nsae@nimt.ac.in",
+  // PIN code from the CBSE affiliation letters and the school's own invoices.
   address:
-    "Avantika Extension Road, Ansal Avantika Colony, Shastri Nagar, Ghaziabad, Uttar Pradesh 201002",
+    "Avantika Extension Road, Ansal’s Avantika Part II, Ghaziabad, Uttar Pradesh 201010",
+  landmark: "Near Mehroli railway station, opposite Govindpuram",
   mapLink:
     "https://www.google.com/maps/place/NIMT+School/@28.6759172,77.4858839,17z/data=!4m6!3m5!1s0x390cf23c33895dd5:0xdd7935e9b376c294!8m2!3d28.6759172!4d77.4884642!16s%2Fg%2F113hfc4sb",
   mapEmbed:
@@ -48,6 +51,15 @@ export const CLASSES = [
   "Grade XII",
 ] as const;
 
+/** "Grade I" as parents say it: "Class 1". */
+export const classLabel = (name: string) => {
+  const at = CLASSES.indexOf(name as (typeof CLASSES)[number]);
+  return at < 3 ? name : `Class ${at - 2}`;
+};
+
+export const whatsappLink = (text: string) =>
+  `https://wa.me/919599931443?text=${encodeURIComponent(text)}`;
+
 export const PROGRAMMES = ["Day school", "Day boarding", "Boarding"] as const;
 
 export const NAV = [
@@ -77,7 +89,21 @@ export const NAV = [
       { name: "Leadership", href: "/leadership" },
       { name: "Vision and mission", href: "/vision-mission" },
       { name: "Achievements", href: "/achievements" },
-      { name: "Articles for parents", href: "/blogs" },
+    ],
+  },
+  {
+    name: "For parents",
+    items: [
+      { name: "Questions parents ask", href: "/faq" },
+      { name: "Care and safety", href: "/care-and-safety" },
+      {
+        name: "Choosing a CBSE school",
+        href: "/guides/cbse-schools-in-ghaziabad",
+      },
+      { name: "CBSE or ICSE", href: "/guides/cbse-or-icse" },
+      { name: "Day school or boarding", href: "/guides/day-school-or-boarding" },
+      { name: "School visit checklist", href: "/guides/school-visit-checklist" },
+      { name: "All articles", href: "/blogs" },
     ],
   },
   { name: "Admissions", href: "/admissions" },

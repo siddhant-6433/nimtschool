@@ -13,6 +13,7 @@ export default function Sports() {
   return (
     <>
       <Hero
+        path="/sports"
         title="Sports"
         text="Children run, climb and play every day, and some of them go a long way with it."
         photo="track"

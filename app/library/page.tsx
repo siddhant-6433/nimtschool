@@ -12,6 +12,7 @@ export default function Library() {
   return (
     <>
       <Hero
+        path="/library"
         title="Library"
         text="More than 3,000 books and long, quiet tables to read them at."
         photo="library"

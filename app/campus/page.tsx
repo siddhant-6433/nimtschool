@@ -13,6 +13,7 @@ export default function Campus() {
   return (
     <>
       <Hero
+        path="/campus"
         title="Around the campus"
         text="Red brick, big trees and a lot of green. Every picture here is the school as it looks now, most of them taken in November 2026."
         photo="campus-view"

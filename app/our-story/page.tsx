@@ -37,6 +37,7 @@ export default function OurStory() {
   return (
     <>
       <Hero
+        path="/our-story"
         title="Our story"
         text={`We are part of the NIMT family of institutions. Our motto is “${SCHOOL.motto}”, and we hold on to it from the first day of Pre-Nursery.`}
         photo="front-lawn"

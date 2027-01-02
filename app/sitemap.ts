@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { GUIDES } from "@/lib/guides";
 import { POSTS } from "@/lib/posts";
 import { SITE_URL } from "@/lib/school";
 
@@ -21,6 +22,12 @@ const PAGES = [
   "/contact",
   "/mandatory-public-disclosure",
   "/blogs",
+  "/faq",
+  "/care-and-safety",
+  "/privacy",
+  "/landing/boarding",
+  "/landing/day-school",
+  ...GUIDES.map((g) => `/guides/${g.slug}`),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

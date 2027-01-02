@@ -75,6 +75,31 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
 
+  // Advertising pages keep to one thing: the form on the page.
+  if (path.startsWith("/landing/"))
+    return (
+      <header id="site-header" className="on-blue bg-brand text-white">
+        <div className="wrap flex h-20 items-center justify-between gap-4">
+          <Link href="/" aria-label={`${SCHOOL.name}, main website`}>
+            <Image
+              src="/photos/logo-white.webp"
+              alt=""
+              width={324}
+              height={273}
+              priority
+              className="h-14 w-auto"
+            />
+          </Link>
+          <a
+            href={SCHOOL.phoneHref}
+            className="grid min-h-11 place-items-center rounded-lg border-2 border-white px-4 font-semibold hover:bg-white hover:text-brand"
+          >
+            Call {SCHOOL.phone.replace("+91 ", "")}
+          </a>
+        </div>
+      </header>
+    );
+
   return (
     <header
       id="site-header"

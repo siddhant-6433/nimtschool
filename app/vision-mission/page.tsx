@@ -33,6 +33,7 @@ export default function VisionMission() {
   return (
     <>
       <Hero
+        path="/vision-mission"
         title="Vision and mission"
         text="To inspire confident learners, responsible citizens and compassionate leaders who make a positive difference in the world."
         photo="playground"

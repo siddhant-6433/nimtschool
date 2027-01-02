@@ -12,6 +12,7 @@ export default function Laboratories() {
   return (
     <>
       <Hero
+        path="/laboratories"
         title="Laboratories"
         text="Physics, chemistry, biology, mathematics and computers each have a laboratory, so students can test what the textbook says."
         photo="chemistry-lab"

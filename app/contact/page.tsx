@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import EnquiryForm from "@/components/EnquiryForm";
 import { Hero } from "@/components/ui";
 import { SCHOOL } from "@/lib/school";
+import { VISIT_HOURS } from "@/lib/visit";
 
 export const metadata: Metadata = {
   title: "Contact and directions",
@@ -14,6 +15,7 @@ export default function Contact() {
   return (
     <>
       <Hero
+        path="/contact"
         title="Contact us"
         text="Call or WhatsApp the admissions office, or tell us when you would like to visit."
         photo="lobby"
@@ -35,7 +37,10 @@ export default function Contact() {
             <h2 className="h2">Find the school</h2>
             <address className="lede mt-4 max-w-md not-italic">
               {SCHOOL.address}
+              <br />
+              {SCHOOL.landmark}
             </address>
+            <p className="lede mt-3">Visits: {VISIT_HOURS}.</p>
             <p className="mt-4 flex flex-wrap gap-x-7 gap-y-2">
               <a className="link" href={SCHOOL.mapLink}>
                 Open in Google Maps
@@ -55,7 +60,7 @@ export default function Contact() {
           <div className="self-start rounded-2xl border border-line p-6 sm:p-9">
             <h2 className="text-2xl font-bold">Book a visit</h2>
             <p className="mb-6 mt-2">
-              Choose a day. The office will call to confirm the time.
+              Pick a day and an hour. The office will call to confirm.
             </p>
             <EnquiryForm kind="visit" source="book-visit-modal" />
           </div>

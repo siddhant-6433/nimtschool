@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArticleSchema } from "@/components/Schema";
 import { Invite } from "@/components/ui";
 import { POSTS, type Block } from "@/lib/posts";
 
@@ -59,8 +60,17 @@ export default async function Article({ params }: Props) {
     .sort((a, b) => Number(b.lang === post.lang) - Number(a.lang === post.lang))
     .slice(0, 3);
 
+  const date = new Date(`${post.date} UTC`).toISOString().slice(0, 10);
   return (
     <>
+      <ArticleSchema
+        title={post.title}
+        text={post.summary}
+        path={`/blogs/${post.slug}`}
+        photo={post.photo}
+        date={date}
+        lang={post.lang}
+      />
       <article lang={post.lang} className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
         <p>
           <Link className="link" href="/blogs">
@@ -71,7 +81,7 @@ export default async function Article({ params }: Props) {
           {post.title}
         </h1>
         <p className="mt-4">
-          <time dateTime={new Date(`${post.date} UTC`).toISOString().slice(0, 10)}>
+          <time dateTime={date}>
             {post.date}
           </time>
         </p>

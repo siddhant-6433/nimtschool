@@ -8,6 +8,7 @@
   --color-body: #3c4768;
   --color-sun: #fffc4d;
   --color-cream: #fbf4ea;
+  --color-sky: #e9f0ff;
   --color-line: #d9deec;
 }
 
@@ -74,6 +75,21 @@ p {
   .field {
     @apply mt-1.5 block min-h-12 w-full rounded-lg border border-[#8f99b8] bg-white px-4 py-2.5 text-base text-ink;
   }
+  /* A widening beam of light behind a few words of a heading. */
+  .lit {
+    margin: 0 -0.12em;
+    padding: 0 0.12em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    background: linear-gradient(
+        to top right,
+        var(--color-sun) 49.5%,
+        transparent 50.5%
+      )
+      0 62% / 100% 0.4em no-repeat,
+      linear-gradient(var(--color-sun), var(--color-sun)) 0 92% / 100% 0.34em
+      no-repeat;
+  }
   /* The triangle over the "i" in the school's logo, used as a list mark. */
   .marks > li {
     @apply relative pl-7;
@@ -87,6 +103,9 @@ p {
     height: 0.65em;
     background: var(--color-brand);
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  .marks-sun > li::before {
+    background: var(--color-sun);
   }
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Chairman from "@/components/Chairman";
 import { Hero, Invite, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -8,30 +9,25 @@ export const metadata: Metadata = {
   alternates: { canonical: "/leadership" },
 };
 
-const PEOPLE = [
-  { name: "Dr K.P. Singh", role: "Chairman, NIMT" },
-  { name: "Mr Siddhant Singh", role: "Director" },
-];
-
 export default function Leadership() {
   return (
     <>
       <Hero
+        path="/leadership"
         title="Leadership"
         text="The school is led by people you can meet. Ask for a time when you visit."
         photo="reception"
         alt="The school reception"
       />
-      <Section title="Who leads the school">
-        <ul className="grid max-w-3xl gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-2">
-          {PEOPLE.map((p) => (
-            <li key={p.name} className="bg-cream p-8">
-              <p className="text-2xl font-bold text-ink">{p.name}</p>
-              <p className="mt-1 text-lg">{p.role}</p>
-            </li>
-          ))}
-        </ul>
+      <Section>
+        <Chairman full />
       </Section>
+      <section className="bg-sky">
+        <div className="wrap py-14 sm:py-16">
+          <h2 className="h2">Mr Siddhant Singh</h2>
+          <p className="mt-2 text-lg font-semibold text-brand">Director</p>
+        </div>
+      </section>
       <Section tone="cream" title="How we work with you">
         <ul className="marks grid max-w-2xl gap-5 text-lg leading-relaxed">
           <li>We listen to parents and students, and we want to hear early when something is wrong.</li>

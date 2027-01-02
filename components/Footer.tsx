@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { MessageCircle } from "lucide-react";
 import { EnquiryButton } from "@/components/Enquiry";
+import WhatsApp from "@/components/WhatsApp";
 import { NAV, SCHOOL } from "@/lib/school";
 
 const row = "inline-flex min-h-9 items-center text-left hover:underline";
@@ -9,7 +11,7 @@ export default function Footer() {
   return (
     <>
       <footer id="mega-footer" className="on-blue bg-ink pb-28 text-white lg:pb-12">
-        <div className="wrap grid gap-10 pt-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="wrap grid gap-10 pt-14 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr_1.2fr]">
           <div>
             <Image
               src="/photos/logo-white.webp"
@@ -20,14 +22,14 @@ export default function Footer() {
             />
             <address className="mt-6 max-w-sm not-italic leading-relaxed">
               {SCHOOL.address}
+              <br />
+              {SCHOOL.landmark}
             </address>
             <p className="mt-4 grid justify-items-start">
               <a className={row} href={SCHOOL.phoneHref}>
                 {SCHOOL.phone}
               </a>
-              <a className={row} href={SCHOOL.whatsapp}>
-                WhatsApp the admissions office
-              </a>
+              <WhatsApp className={row}>WhatsApp the admissions office</WhatsApp>
               <a className={row} href={`mailto:${SCHOOL.email}`}>
                 {SCHOOL.email}
               </a>
@@ -71,6 +73,11 @@ export default function Footer() {
               </EnquiryButton>
             </li>
             <li>
+              <Link className={row} href="/privacy">
+                Privacy
+              </Link>
+            </li>
+            <li>
               <a className={row} href={SCHOOL.facebook}>
                 Facebook
               </a>
@@ -105,17 +112,23 @@ export default function Footer() {
         >
           Call
         </a>
-        <a
+        <WhatsApp
           id="floating-whatsapp"
-          href={SCHOOL.whatsapp}
           className="grid min-h-14 place-items-center border-x border-line"
         >
           WhatsApp
-        </a>
+        </WhatsApp>
         <EnquiryButton kind="visit" className="min-h-14 text-brand">
           Book a visit
         </EnquiryButton>
       </div>
+      <WhatsApp
+        id="floating-whatsapp-desktop"
+        className="fixed bottom-6 right-6 z-30 hidden min-h-12 items-center gap-2 rounded-full bg-[#0b7a43] px-5 font-semibold text-white shadow-lg hover:bg-[#086236] lg:flex"
+      >
+        <MessageCircle aria-hidden className="size-5" />
+        WhatsApp
+      </WhatsApp>
     </>
   );
 }

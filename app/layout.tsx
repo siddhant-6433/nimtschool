@@ -4,6 +4,7 @@ import Script from "next/script";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { EnquiryProvider } from "@/components/Enquiry";
+import { Schema, SCHOOL_DATA } from "@/components/Schema";
 import { SCHOOL, SITE_URL } from "@/lib/school";
 import "./globals.css";
 
@@ -26,29 +27,12 @@ export const metadata: Metadata = {
     siteName: SCHOOL.name,
     locale: "en_IN",
     type: "website",
-    images: ["/photos/playground.webp"],
+    images: [{ url: "/share/home.jpg", width: 1200, height: 630 }],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#0041f5" };
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "School",
-  name: SCHOOL.name,
-  url: SITE_URL,
-  telephone: SCHOOL.phone,
-  email: SCHOOL.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Avantika Extension Road, Ansal Avantika Colony, Shastri Nagar",
-    addressLocality: "Ghaziabad",
-    addressRegion: "Uttar Pradesh",
-    postalCode: "201002",
-    addressCountry: "IN",
-  },
-  sameAs: [SCHOOL.facebook, SCHOOL.instagram, SCHOOL.youtube],
-};
 
 export default function RootLayout({
   children,
@@ -115,10 +99,7 @@ export default function RootLayout({
           />
         </noscript>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
+        <Schema data={SCHOOL_DATA} />
         <a
           href="#main"
           className="sr-only z-50 bg-sun p-4 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
