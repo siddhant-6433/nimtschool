@@ -4,7 +4,7 @@ import { Hero, Invite, Photo, Section } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Photos of festivals, sports, lunch and play, campus, classrooms and hostel at NIMT Beacon School, Ghaziabad.",
+    "Photos of festivals, sports, lessons, lunch, campus, classrooms and hostel at NIMT Beacon School, Ghaziabad.",
   alternates: { canonical: "/gallery" },
 };
 
@@ -24,9 +24,12 @@ const SETS = [
     ],
   },
   {
-    title: "Lunch and play",
+    title: "School days",
     photos: [
+      ["classroom", "In class"],
       ["lunch-room", "Lunch together"],
+      ["class-lawn", "A class out on the lawn"],
+      ["mehndi", "Mehndi designs"],
       ["class-turf", "A class and their teacher"],
       ["climbing-bars", "On the climbing bars"],
     ],
@@ -48,7 +51,7 @@ const SETS = [
       ["campus-view", "The lawn and main building"],
       ["playground", "The playground"],
       ["front-lawn", "The front lawn"],
-      ["garden-path", "The garden path"],
+      ["school-above", "The school seen from above"],
       ["track", "Running lanes"],
       ["gate", "The school gate"],
     ],

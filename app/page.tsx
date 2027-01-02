@@ -5,6 +5,7 @@ import Chairman from "@/components/Chairman";
 import ClassFinder from "@/components/ClassFinder";
 import { EnquiryButton } from "@/components/Enquiry";
 import EnquiryForm from "@/components/EnquiryForm";
+import Framed from "@/components/Framed";
 import { Faqs, Hero, Lit, More, Photo, Section } from "@/components/ui";
 import Parents from "@/components/Parents";
 import { FaqSchema } from "@/components/Schema";
@@ -198,6 +199,17 @@ export default function Home() {
         text="Parents talk about the school, most of them in Hindi. Under each film is what they say, in short."
       >
         <Parents />
+      </Section>
+
+      <Section
+        tone="sky"
+        title={
+          <>
+            This school is nothing <Lit>without them</Lit>
+          </>
+        }
+      >
+        <Framed />
       </Section>
 
       <section className="bg-cream">
