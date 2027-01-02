@@ -62,7 +62,7 @@ export default function Care() {
         photo="garden-path"
         alt="A paved path beside the classrooms, lined with plants"
       >
-        <EnquiryButton kind="visit" className="btn btn-sun">
+        <EnquiryButton kind="visit" className="btn btn-brand">
           Come and see
         </EnquiryButton>
       </Hero>
@@ -88,7 +88,7 @@ export default function Care() {
           <a href={SCHOOL.phoneHref} className="btn btn-brand">
             Call {SCHOOL.phone}
           </a>
-          <EnquiryButton kind="question" className="btn btn-line text-brand">
+          <EnquiryButton kind="question" className="btn btn-line text-brand-deep">
             Write to us
           </EnquiryButton>
         </div>

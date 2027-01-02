@@ -50,12 +50,12 @@ export default function Boarding() {
         photo="hostel-morning"
         alt="Boarders sitting cross legged on the grass for morning exercise"
       >
-        <EnquiryButton kind="apply" programme="Boarding" className="btn btn-sun">
+        <EnquiryButton kind="apply" programme="Boarding" className="btn btn-brand">
           Apply for boarding
         </EnquiryButton>
         <EnquiryButton
           kind="visit"
-          className="btn btn-line hover:bg-white hover:text-brand"
+          className="btn btn-line hover:bg-white hover:text-brand-deep"
         >
           Visit the hostel
         </EnquiryButton>
@@ -84,9 +84,9 @@ export default function Boarding() {
           {DAY.map(([t, d]) => (
             <li
               key={t}
-              className="grid break-inside-avoid grid-cols-[6.5rem_1fr] border-t border-[#e4d8c4] py-3"
+              className="grid break-inside-avoid grid-cols-[6.5rem_1fr] border-t border-[#e8dcb8] py-3"
             >
-              <time className="font-semibold tabular-nums text-brand">{t}</time>
+              <time className="font-semibold tabular-nums text-brand-deep">{t}</time>
               <span className="text-ink">{d}</span>
             </li>
           ))}

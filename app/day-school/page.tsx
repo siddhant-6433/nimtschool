@@ -21,12 +21,12 @@ export default function DaySchool() {
         photo="gate"
         alt="The school’s yellow entrance gate with the brick building behind"
       >
-        <EnquiryButton kind="apply" programme="Day school" className="btn btn-sun">
+        <EnquiryButton kind="apply" programme="Day school" className="btn btn-brand">
           Apply for day school
         </EnquiryButton>
         <EnquiryButton
           kind="visit"
-          className="btn btn-line hover:bg-white hover:text-brand"
+          className="btn btn-line hover:bg-white hover:text-brand-deep"
         >
           Book a visit
         </EnquiryButton>

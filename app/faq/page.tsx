@@ -24,7 +24,7 @@ export default function Faq() {
         photo="lobby"
         alt="Sofas and light patterns on the wall in the school lobby"
       >
-        <a href="#ask" className="btn btn-sun">
+        <a href="#ask" className="btn btn-brand">
           Ask a question
         </a>
       </Hero>
@@ -52,7 +52,7 @@ export default function Faq() {
           ))}
         </div>
       </div>
-      <section id="ask" className="bg-sky">
+      <section id="ask" className="bg-mist">
         <div className="wrap grid gap-8 py-14 sm:py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
           <div>
             <h2 className="h2">Ask us yours</h2>

@@ -44,7 +44,7 @@ function Menu({
   return (
     <details ref={ref} className="group relative">
       <summary
-        className={`flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-lg px-3 hover:bg-white/10 [&::-webkit-details-marker]:hidden ${here ? "text-sun" : ""}`}
+        className={`flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-lg px-3 hover:bg-white/10 [&::-webkit-details-marker]:hidden ${here ? "underline decoration-sun decoration-[3px] underline-offset-8" : ""}`}
       >
         {name}
         <ChevronDown
@@ -59,7 +59,7 @@ function Menu({
               href={i.href}
               onClick={shut}
               aria-current={i.href === path ? "page" : undefined}
-              className="block rounded-lg px-4 py-2.5 hover:bg-cream aria-[current]:font-semibold aria-[current]:text-brand"
+              className="block rounded-lg px-4 py-2.5 hover:bg-cream aria-[current]:font-semibold aria-[current]:text-brand-deep"
             >
               {i.name}
             </Link>
@@ -92,7 +92,7 @@ export default function Header() {
           </Link>
           <a
             href={SCHOOL.phoneHref}
-            className="grid min-h-11 place-items-center rounded-lg border-2 border-white px-4 font-semibold hover:bg-white hover:text-brand"
+            className="grid min-h-11 place-items-center rounded-lg border-2 border-white px-4 font-semibold hover:bg-white hover:text-brand-deep"
           >
             Call {SCHOOL.phone.replace("+91 ", "")}
           </a>
@@ -130,7 +130,7 @@ export default function Header() {
                 key={n.name}
                 href={n.href}
                 aria-current={n.href === path ? "page" : undefined}
-                className="flex min-h-11 items-center rounded-lg px-3 hover:bg-white/10 aria-[current]:text-sun"
+                className="flex min-h-11 items-center rounded-lg px-3 hover:bg-white/10 aria-[current]:underline aria-[current]:decoration-sun aria-[current]:decoration-[3px] aria-[current]:underline-offset-8"
               >
                 {n.name}
               </Link>

@@ -49,7 +49,7 @@ export default function VisionMission() {
       <Section tone="cream" title="Nine values we return to">
         <dl className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {VALUES.map(([k, v]) => (
-            <div key={k} className="border-t border-[#e4d8c4] py-5">
+            <div key={k} className="border-t border-[#e8dcb8] py-5">
               <dt className="text-xl font-bold text-ink">{k}</dt>
               <dd className="mt-1 leading-relaxed">{v}</dd>
             </div>

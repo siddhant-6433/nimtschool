@@ -118,7 +118,7 @@ export default function Footer() {
         >
           WhatsApp
         </WhatsApp>
-        <EnquiryButton kind="visit" className="min-h-14 text-brand">
+        <EnquiryButton kind="visit" className="min-h-14 text-brand-deep">
           Book a visit
         </EnquiryButton>
       </div>

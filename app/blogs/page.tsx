@@ -20,7 +20,7 @@ export default function Blogs() {
         photo="library"
         alt="Reading tables in the school library"
       />
-      <section className="bg-sky">
+      <section className="bg-mist">
         <div className="wrap py-14 sm:py-16">
           <h2 className="h2">Guides to keep</h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -44,7 +44,7 @@ export default function Blogs() {
         {POSTS.map((p) => (
           <li key={p.slug} lang={p.lang} className="group relative">
             <Photo name={p.photo} alt="" ratio="aspect-[16/10]" />
-            <p className="mt-4 text-sm font-medium text-brand">{p.category}</p>
+            <p className="mt-4 text-sm font-medium text-brand-deep">{p.category}</p>
             <h2 className="mt-1 text-xl font-bold leading-snug">
               <Link
                 href={`/blogs/${p.slug}`}

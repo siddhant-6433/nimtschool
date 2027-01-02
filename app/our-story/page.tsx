@@ -47,7 +47,7 @@ export default function OurStory() {
         <ol className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {DATES.map((x) => (
             <li key={x.y} className="border-t-4 border-brand pt-5">
-              <p className="text-4xl font-bold tabular-nums text-brand">
+              <p className="text-4xl font-bold tabular-nums text-brand-deep">
                 {x.y}
               </p>
               <h3 className="mt-2 text-xl font-bold">{x.t}</h3>

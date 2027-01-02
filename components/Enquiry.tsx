@@ -73,7 +73,7 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => ref.current?.close()}
-                className="-mr-2 -mt-1 min-h-11 shrink-0 rounded-lg px-3 font-semibold text-brand hover:bg-cream"
+                className="-mr-2 -mt-1 min-h-11 shrink-0 rounded-lg px-3 font-semibold text-brand-deep hover:bg-cream"
               >
                 Close
               </button>

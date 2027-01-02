@@ -57,12 +57,12 @@ export default function Admissions() {
         photo="reception"
         alt="The school reception, with sofas and coloured umbrellas on the ceiling"
       >
-        <EnquiryButton kind="visit" className="btn btn-sun">
+        <EnquiryButton kind="visit" className="btn btn-brand">
           Book a visit
         </EnquiryButton>
         <EnquiryButton
           kind="fees"
-          className="btn btn-line hover:bg-white hover:text-brand"
+          className="btn btn-line hover:bg-white hover:text-brand-deep"
         >
           Get the fee sheet
         </EnquiryButton>
@@ -122,7 +122,7 @@ export default function Admissions() {
             </thead>
             <tbody>
               {AGES.map(([name, age]) => (
-                <tr key={name} className="border-b border-[#e4d8c4]">
+                <tr key={name} className="border-b border-[#e8dcb8]">
                   <th scope="row" className="py-2 font-medium text-ink">
                     {classLabel(name)}
                   </th>

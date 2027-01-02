@@ -80,7 +80,7 @@ function Block({ block }: { block: GuideBlock }) {
                 key={head[i + 1]}
                 className="grid grid-cols-[8rem_1fr] gap-3 py-1 sm:table-cell sm:p-4 sm:align-top"
               >
-                <span className="font-semibold text-brand sm:hidden">
+                <span className="font-semibold text-brand-deep sm:hidden">
                   {head[i + 1]}
                 </span>
                 {c}
@@ -109,7 +109,7 @@ export default async function GuidePage({ params }: Props) {
         date={g.checked}
       />
       <Hero path={path} title={g.title} text={g.text} photo={g.photo} alt={g.alt}>
-        <EnquiryButton kind="visit" className="btn btn-sun">
+        <EnquiryButton kind="visit" className="btn btn-brand">
           Visit our school
         </EnquiryButton>
       </Hero>
@@ -123,7 +123,7 @@ export default async function GuidePage({ params }: Props) {
             {g.sections.map((s) => (
               <li key={s.h}>
                 <a
-                  className="inline-block py-1 underline underline-offset-4 hover:text-brand"
+                  className="inline-block py-1 underline underline-offset-4 hover:text-brand-deep"
                   href={`#${anchor(s.h)}`}
                 >
                   {s.h}

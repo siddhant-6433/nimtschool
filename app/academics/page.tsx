@@ -48,7 +48,7 @@ export default function Academics() {
             >
               <div>
                 <h3 className="text-2xl font-bold">{s.name}</h3>
-                <p className="font-medium text-brand">{s.classes}</p>
+                <p className="font-medium text-brand-deep">{s.classes}</p>
               </div>
               <p className="max-w-2xl text-lg leading-relaxed">{s.text}</p>
             </li>
@@ -60,7 +60,7 @@ export default function Academics() {
         title="Classes 11 and 12"
         text="Students choose one of three streams. Subject combinations can change from year to year, so confirm yours with the school."
       >
-        <div className="grid gap-px overflow-hidden rounded-2xl bg-[#e4d8c4] lg:grid-cols-3">
+        <div className="grid gap-px overflow-hidden rounded-2xl bg-[#e8dcb8] lg:grid-cols-3">
           {STREAMS.map((s) => (
             <div key={s.name} className="bg-white p-7 sm:p-9">
               <h3 className="text-2xl font-bold">{s.name}</h3>

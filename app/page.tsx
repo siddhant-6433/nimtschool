@@ -65,10 +65,10 @@ export default function Home() {
         photo="playground"
         alt="Blue and yellow slides on the school lawn in front of the red brick building"
       >
-        <EnquiryButton kind="visit" className="btn btn-sun">
+        <EnquiryButton kind="visit" className="btn btn-brand">
           Book a visit
         </EnquiryButton>
-        <WhatsApp className="btn btn-line hover:bg-white hover:text-brand">
+        <WhatsApp className="btn btn-line hover:bg-white hover:text-brand-deep">
           WhatsApp us
         </WhatsApp>
       </Hero>
@@ -103,7 +103,7 @@ export default function Home() {
                     {w.name}
                   </Link>
                 </h3>
-                <p className="mt-1 font-semibold text-brand">{w.hours}</p>
+                <p className="mt-1 font-semibold text-brand-deep">{w.hours}</p>
                 <ul className="marks mt-4 grid gap-2">
                   {w.list.map((l) => (
                     <li key={l}>{l}</li>
@@ -130,12 +130,12 @@ export default function Home() {
           <div className="lg:sticky lg:top-28">
             <ClassFinder />
           </div>
-          <ol className="divide-y divide-[#e4d8c4] border-y border-[#e4d8c4]">
+          <ol className="divide-y divide-[#e8dcb8] border-y border-[#e8dcb8]">
             {STAGES.map((s) => (
               <li key={s.name} className="py-5">
                 <h3 className="flex flex-wrap items-baseline justify-between gap-x-4 text-xl font-bold">
                   {s.name}
-                  <span className="text-base font-medium text-brand">
+                  <span className="text-base font-medium text-brand-deep">
                     {s.classes}
                   </span>
                 </h3>
@@ -245,7 +245,7 @@ export default function Home() {
         <Faqs items={FAQS} />
       </Section>
 
-      <section id="enquire" className="bg-sky">
+      <section id="enquire" className="bg-mist">
         <div className="wrap grid gap-12 py-14 sm:py-20 lg:grid-cols-2">
           <div>
             <h2 className="h2">

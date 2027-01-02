@@ -11,7 +11,7 @@ export function Lit({ children }: { children: React.ReactNode }) {
   return <span className="lit">{children}</span>;
 }
 
-/** Blue page top with the photo beside it and the beam between them. */
+/** Pale blue page top with the photo beside it and the beam between them. */
 export function Hero({
   title,
   text,
@@ -31,7 +31,7 @@ export function Hero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="on-blue relative isolate overflow-hidden bg-brand text-white">
+    <section className="relative isolate overflow-hidden bg-sky text-ink">
       {path && <Trail name={title} path={path} />}
       <div className="relative lg:absolute lg:inset-y-0 lg:left-[46%] lg:right-0">
         <div className="beam absolute inset-0 translate-y-6 lg:-left-[14%] lg:translate-y-0" aria-hidden />
@@ -83,7 +83,7 @@ export function Section({
   more?: { href: string; name: string };
   children: React.ReactNode;
 }) {
-  const tones = { white: "", cream: "bg-cream", sky: "bg-sky" };
+  const tones = { white: "", cream: "bg-cream", sky: "bg-mist" };
   return (
     <section id={id} className={tones[tone]}>
       <div className="wrap py-14 sm:py-20">
@@ -110,7 +110,7 @@ export function More({
   return (
     <Link
       href={href}
-      className="group inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline-offset-4 hover:underline"
+      className="group inline-flex min-h-11 items-center gap-2 font-semibold text-brand-deep underline-offset-4 hover:underline"
     >
       {children}
       <ArrowRight
@@ -243,11 +243,11 @@ export function Invite({
           <EnquiryButton
             kind="apply"
             programme={programme}
-            className="btn btn-line hover:bg-white hover:text-brand"
+            className="btn btn-line hover:bg-white hover:text-brand-deep"
           >
             Apply now
           </EnquiryButton>
-          <WhatsApp className="btn btn-line hover:bg-white hover:text-brand">
+          <WhatsApp className="btn btn-line hover:bg-white hover:text-brand-deep">
             WhatsApp us
           </WhatsApp>
         </div>

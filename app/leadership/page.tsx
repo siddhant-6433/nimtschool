@@ -22,10 +22,10 @@ export default function Leadership() {
       <Section>
         <Chairman full />
       </Section>
-      <section className="bg-sky">
+      <section className="bg-mist">
         <div className="wrap py-14 sm:py-16">
           <h2 className="h2">Mr Siddhant Singh</h2>
-          <p className="mt-2 text-lg font-semibold text-brand">Director</p>
+          <p className="mt-2 text-lg font-semibold text-brand-deep">Director</p>
         </div>
       </section>
       <Section tone="cream" title="How we work with you">

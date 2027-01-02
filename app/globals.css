@@ -2,14 +2,19 @@
 
 @theme inline {
   --font-sans: var(--font-poppins), "Segoe UI", system-ui, sans-serif;
-  --color-brand: #0041f5;
-  --color-brand-deep: #0031b8;
-  --color-ink: #0c1a4b;
-  --color-body: #3c4768;
-  --color-sun: #fffc4d;
-  --color-cream: #fbf4ea;
-  --color-sky: #e9f0ff;
-  --color-line: #d9deec;
+  /* Dusty blue for the header, buttons and panels, with white text on it. */
+  --color-brand: #4f70a3;
+  /* The same blue, darker, for links and small text on light grounds. */
+  --color-brand-deep: #3d5a88;
+  --color-ink: #2b3a55;
+  --color-body: #44526d;
+  /* Pastel yellow and pastel blue, and a paler wash of each for sections. */
+  --color-sun: #fbe7a1;
+  --color-sky: #cfe0f2;
+  --color-cream: #fdf3d0;
+  --color-mist: #e6eff8;
+  --color-page: #fffbf2;
+  --color-line: #d8dfe9;
 }
 
 html {
@@ -20,7 +25,7 @@ html {
 body {
   overflow-x: clip;
   color: var(--color-body);
-  background: #fff;
+  background: var(--color-page);
 }
 h1,
 h2,
@@ -73,7 +78,7 @@ p {
     @apply font-semibold text-brand underline decoration-2 underline-offset-4 hover:text-brand-deep;
   }
   .field {
-    @apply mt-1.5 block min-h-12 w-full rounded-lg border border-[#8f99b8] bg-white px-4 py-2.5 text-base text-ink;
+    @apply mt-1.5 block min-h-12 w-full rounded-lg border border-[#7c88a0] bg-white px-4 py-2.5 text-base text-ink;
   }
   /* A widening beam of light behind a few words of a heading. */
   .lit {
@@ -128,7 +133,7 @@ p {
 }
 
 dialog.sheet::backdrop {
-  background: rgb(12 26 75 / 0.7);
+  background: rgb(43 58 85 / 0.7);
 }
 
 @media (prefers-reduced-motion: reduce) {

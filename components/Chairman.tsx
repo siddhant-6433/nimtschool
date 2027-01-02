@@ -13,7 +13,7 @@ export default function Chairman({ full = false }: { full?: boolean }) {
       />
       <div>
         <H className="h2">Dr K.P. Singh</H>
-        <p className="mt-2 text-lg font-semibold text-brand">
+        <p className="mt-2 text-lg font-semibold text-brand-deep">
           Chairman, NIMT Educational Institutions
         </p>
         <div className="lede mt-5 grid gap-4">

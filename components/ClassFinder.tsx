@@ -62,7 +62,7 @@ export default function ClassFinder() {
               </EnquiryButton>
               <WhatsApp
                 text={`Hello NIMT Beacon School, my child would join ${label} in ${SCHOOL.session}. I would like to know more.`}
-                className="btn btn-line hover:bg-white hover:text-brand"
+                className="btn btn-line hover:bg-white hover:text-brand-deep"
               >
                 Ask on WhatsApp
               </WhatsApp>

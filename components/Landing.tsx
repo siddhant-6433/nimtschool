@@ -27,15 +27,15 @@ export default function Landing(p: {
   return (
     <>
       <FaqSchema items={p.faqs} />
-      <section className="on-blue bg-brand text-white">
+      <section className="bg-sky text-ink">
         <div className="wrap grid items-center gap-10 pb-14 pt-8 sm:pb-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
-            <p className="font-semibold text-sun">{p.kicker}</p>
+            <p className="font-semibold text-brand-deep">{p.kicker}</p>
             <h1 className="mt-3 text-[2.6rem] font-bold leading-[1.08] tracking-tight sm:text-6xl">
               {p.title}
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed">{p.text}</p>
-            <ul className="marks marks-sun mt-6 grid gap-2.5 text-lg">
+            <ul className="marks mt-6 grid gap-2.5 text-lg">
               {p.points.map((x) => (
                 <li key={x}>{x}</li>
               ))}
@@ -82,9 +82,9 @@ export default function Landing(p: {
             {p.day.map(([t, d]) => (
               <li
                 key={t}
-                className="grid break-inside-avoid grid-cols-[7.5rem_1fr] border-t border-[#e4d8c4] py-3.5"
+                className="grid break-inside-avoid grid-cols-[7.5rem_1fr] border-t border-[#e8dcb8] py-3.5"
               >
-                <span className="font-semibold text-brand">{t}</span>
+                <span className="font-semibold text-brand-deep">{t}</span>
                 <span className="text-ink">{d}</span>
               </li>
             ))}
@@ -111,7 +111,7 @@ export default function Landing(p: {
         </div>
       </section>
 
-      <section className="bg-sky">
+      <section className="bg-mist">
         <div className="wrap py-14 sm:py-20">
           <h2 className="h2 mb-9">Questions parents ask</h2>
           <Faqs items={p.faqs} />
@@ -127,11 +127,11 @@ export default function Landing(p: {
             </a>
             <a
               href={SCHOOL.phoneHref}
-              className="btn btn-line hover:bg-white hover:text-brand"
+              className="btn btn-line hover:bg-white hover:text-brand-deep"
             >
               Call {SCHOOL.phone}
             </a>
-            <WhatsApp className="btn btn-line hover:bg-white hover:text-brand">
+            <WhatsApp className="btn btn-line hover:bg-white hover:text-brand-deep">
               WhatsApp us
             </WhatsApp>
           </div>

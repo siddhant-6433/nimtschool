@@ -38,13 +38,13 @@ export default function DayBoarding() {
         <EnquiryButton
           kind="apply"
           programme="Day boarding"
-          className="btn btn-sun"
+          className="btn btn-brand"
         >
           Apply for day boarding
         </EnquiryButton>
         <EnquiryButton
           kind="visit"
-          className="btn btn-line hover:bg-white hover:text-brand"
+          className="btn btn-line hover:bg-white hover:text-brand-deep"
         >
           Book a visit
         </EnquiryButton>

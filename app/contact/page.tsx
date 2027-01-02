@@ -21,12 +21,12 @@ export default function Contact() {
         photo="lobby"
         alt="Sofas and light patterns on the wall in the school lobby"
       >
-        <a href={SCHOOL.phoneHref} className="btn btn-sun">
+        <a href={SCHOOL.phoneHref} className="btn btn-brand">
           Call {SCHOOL.phone}
         </a>
         <a
           href={SCHOOL.whatsapp}
-          className="btn btn-line hover:bg-white hover:text-brand"
+          className="btn btn-line hover:bg-white hover:text-brand-deep"
         >
           WhatsApp
         </a>

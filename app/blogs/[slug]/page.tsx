@@ -103,7 +103,7 @@ export default async function Article({ params }: Props) {
             {heads.map((s) => (
               <li key={s.id}>
                 <a
-                  className="inline-block py-1 underline underline-offset-4 hover:text-brand"
+                  className="inline-block py-1 underline underline-offset-4 hover:text-brand-deep"
                   href={`#${s.id}`}
                 >
                   {s.h}
